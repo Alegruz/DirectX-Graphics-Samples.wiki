@@ -7,3 +7,7 @@ Welcome to the DirectX-Graphics-Samples wiki!
 Implemented simple GBuffer Pre Light Pass
 
 Due to space transformation issues, implementing light pass is currently not working
+
+## 07.12
+
+Implemented simple GBuffer Light Pass
