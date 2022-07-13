@@ -11,3 +11,9 @@ Due to space transformation issues, implementing light pass is currently not wor
 ## 07.12
 
 Implemented simple GBuffer Light Pass
+
+## 07.13
+
+Implemented Fullscreen Quad GBuffer.
+
+Studied deferred rendering more in-depth.
