@@ -22,7 +22,7 @@ Studied deferred rendering more in-depth.
 
 Implemented Killzone 2 style G-Buffer
 
-RT0: (R8G8B8A8) LightAccumulation.RGB, glossiness
-RT1: (R11G11B10) Normal.XYZ
-RT2: (R8G8B8A8) MotionVector.RGB, specular intensity
-RT3: (R8G8B8A8) DiffuseAlbedo.RGB
+* RT0: (R8G8B8A8) LightAccumulation.RGB, glossiness
+* RT1: (R16G16B16A16) Normal.XYZ, 1
+* RT2: (R8G8B8A8) MotionVector.RGB, specular intensity
+* RT3: (R8G8B8A8) DiffuseAlbedo.RGB
