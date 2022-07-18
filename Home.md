@@ -26,3 +26,9 @@ Implemented Killzone 2 style G-Buffer
 * RT1: (R16G16B16A16) Normal.XYZ, 1
 * RT2: (R8G8B8A8) MotionVector.RGB, specular intensity
 * RT3: (R8G8B8A8) DiffuseAlbedo.RGB
+
+## 07.15
+
+Studied light shading techniques
+* Tiled Shading (Forward+)
+* Clustered Shading
