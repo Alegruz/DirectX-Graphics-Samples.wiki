@@ -32,3 +32,11 @@ Implemented Killzone 2 style G-Buffer
 Studied light shading techniques
 * Tiled Shading (Forward+)
 * Clustered Shading
+
+## 07.18
+
+* Implemented simple draft for clustered shading
+
+## 07.19
+
+* Improved clustered shading by normalizing depth
