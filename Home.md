@@ -40,3 +40,20 @@ Studied light shading techniques
 ## 07.19
 
 * Improved clustered shading by normalizing depth
+
+### Forward Shading
+
+* Forward+ (Forward Shading + Tiled Shading)
+
+![Forward+](https://user-images.githubusercontent.com/27753696/179674993-0115d56e-38a1-4b20-a863-7481b529bdf7.png)
+
+### Deferred Shading
+
+* Tiled Shading
+
+![DeferredClustered](https://user-images.githubusercontent.com/27753696/179674985-c059c216-1c18-4439-9aba-922ab9e9cebc.png)
+
+* Clustered Shading
+
+![DeferredTiled](https://user-images.githubusercontent.com/27753696/179674991-9d2313fe-f13c-4177-86a8-333abac2f604.png)
+
