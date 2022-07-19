@@ -61,3 +61,9 @@ Studied light shading techniques
 
 ![DeferredClusteredCpu](https://user-images.githubusercontent.com/27753696/179675407-e4963e87-8c95-43ef-8b78-bd2dc36832d7.png)
 
+### References
+
+* [Clustered Deferred and Forward Shading](https://diglib.eg.org/bitstream/handle/10.2312/EGGH.HPG12.087-096/087-096.pdf?sequence=1&isAllowed=y). Ola Olsson, Markus Billeter, Ulf Assarsson.
+* [Clustered Shading](https://www.humus.name/index.php?page=3D). Emil Persson.
+* [A Primer on Efficient Rendering Algorithms & Clustered Shading](http://www.aortiz.me/2018/12/21/CG.html). Ángel Ortiz.
+* [Volume Tiled Forward Shading](https://www.3dgep.com/volume-tiled-forward-shading/). Jeremiah van Oosten.
