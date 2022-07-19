@@ -53,7 +53,11 @@ Studied light shading techniques
 
 ![DeferredClustered](https://user-images.githubusercontent.com/27753696/179674985-c059c216-1c18-4439-9aba-922ab9e9cebc.png)
 
-* Clustered Shading
+* Clustered Shading (Frustum based)
 
 ![DeferredTiled](https://user-images.githubusercontent.com/27753696/179674991-9d2313fe-f13c-4177-86a8-333abac2f604.png)
+
+* CPU-Based Clustered Shading (World space based) (Failing)
+
+![DeferredClusteredCpu](https://user-images.githubusercontent.com/27753696/179675407-e4963e87-8c95-43ef-8b78-bd2dc36832d7.png)
 
