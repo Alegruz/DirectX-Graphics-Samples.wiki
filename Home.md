@@ -67,3 +67,20 @@ Studied light shading techniques
 * [Clustered Shading](https://www.humus.name/index.php?page=3D). Emil Persson.
 * [A Primer on Efficient Rendering Algorithms & Clustered Shading](http://www.aortiz.me/2018/12/21/CG.html). Ángel Ortiz.
 * [Volume Tiled Forward Shading](https://www.3dgep.com/volume-tiled-forward-shading/). Jeremiah van Oosten.
+
+## 07.20
+
+* Light flickering issue when using deferred shading
+
+* Forward+
+
+![12-07-47](https://user-images.githubusercontent.com/27753696/179887755-120f5b66-c5c3-4e3b-86e5-117a2c9d6522.gif)
+
+* Deferred Tiled
+
+![12-07-56](https://user-images.githubusercontent.com/27753696/179887763-e5bc6848-693c-422e-934b-887b7164d79c.gif)
+
+* Deferred Clustered
+
+![12-08-03](https://user-images.githubusercontent.com/27753696/179887764-65c59d5e-1d5f-4a50-93bc-51a6dd297c25.gif)
+
