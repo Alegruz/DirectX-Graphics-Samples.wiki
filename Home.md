@@ -114,3 +114,5 @@ Studied light shading techniques
 * Deferred Tiled (DICE)
 
 ![DeferredDICEHDR](https://user-images.githubusercontent.com/27753696/180121418-c6b2f27e-6ab9-4147-98f5-08511112ff7c.png)
+
+When post processing is applied, the deferred version doesn't seem to be accumulating color properly.
