@@ -115,4 +115,15 @@ Studied light shading techniques
 
 ![DeferredDICEHDR](https://user-images.githubusercontent.com/27753696/180121418-c6b2f27e-6ab9-4147-98f5-08511112ff7c.png)
 
-When post processing is applied, the deferred version doesn't seem to be accumulating color properly.
+Current G-Buffer uses a simple L-Buffer where we store diffuse, ambient, and AO light into a R8G8B8A8 format. When such light exceeds 1.0f, the format cuts the value, which affects the HDR accumulation.
+
+* Solution: Set L-Buffer's format to R11G11B10 format and move glossiness term to RT 3's alpha channel.
+
+* Forward+
+
+![Forward+HDR01](https://user-images.githubusercontent.com/27753696/180127336-8ec148d8-010f-40bc-9656-f1eb77d5d4d0.png)
+
+* Deferred Tiled (DICE)
+
+![DeferredDICEHDR01](https://user-images.githubusercontent.com/27753696/180127348-258047bc-7dda-4f63-bcd2-6da7e3d20906.png)
+
