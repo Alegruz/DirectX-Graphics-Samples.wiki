@@ -86,6 +86,8 @@ Studied light shading techniques
 
 ## 07.21
 
+### CS based tiled shading
+
 * Implemented CS tiled deferred shading based on DICE's SIGGRAPH 2009 Beyond Programmable Shading course on [Parallel Graphics in Frostbite - Current Future](https://www.ea.com/frostbite/news/parallel-graphics-in-frostbite-current-future)
 * CS is performed per pixel
     * tiling and light shading is all done in CS
@@ -103,3 +105,12 @@ Studied light shading techniques
 
 ![11-59-46](https://user-images.githubusercontent.com/27753696/180120834-d2f33fb1-1e9f-4d77-8109-e3a33de45e51.gif)
 
+### HDR issue
+
+* Forward+
+
+![Forward+HDR](https://user-images.githubusercontent.com/27753696/180121428-cb3a0b81-874e-43d1-acbb-fcfbdecfa115.png)
+
+* Deferred Tiled (DICE)
+
+![DeferredDICEHDR](https://user-images.githubusercontent.com/27753696/180121418-c6b2f27e-6ab9-4147-98f5-08511112ff7c.png)
