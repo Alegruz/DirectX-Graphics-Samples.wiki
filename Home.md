@@ -84,3 +84,22 @@ Studied light shading techniques
 
 ![12-08-03](https://user-images.githubusercontent.com/27753696/179887764-65c59d5e-1d5f-4a50-93bc-51a6dd297c25.gif)
 
+## 07.21
+
+* Implemented CS tiled deferred shading based on DICE's SIGGRAPH 2009 Beyond Programmable Shading course on [Parallel Graphics in Frostbite - Current Future](https://www.ea.com/frostbite/news/parallel-graphics-in-frostbite-current-future)
+* CS is performed per pixel
+    * tiling and light shading is all done in CS
+* Light flickering issue is also resolved in this version
+
+* Deferred Tiled
+
+![11-57-48](https://user-images.githubusercontent.com/27753696/180120819-e42a94af-877a-4792-b6a4-dedd9ee9884c.gif)
+
+* Deferred Clustered
+
+![11-58-44](https://user-images.githubusercontent.com/27753696/180120829-661c262c-eb84-4be7-9d67-f269bd9bad3b.gif)
+
+* Deferred Tiled (DICE)
+
+![11-59-46](https://user-images.githubusercontent.com/27753696/180120834-d2f33fb1-1e9f-4d77-8109-e3a33de45e51.gif)
+
