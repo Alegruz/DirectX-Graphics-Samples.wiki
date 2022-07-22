@@ -133,6 +133,6 @@ Current G-Buffer uses a simple L-Buffer where we store diffuse, ambient, and AO 
 
 * Forward+
 
-<video src="https://user-images.githubusercontent.com/27753696/180360232-16222b72-3c3c-49ce-805f-bf4093dd1bf0.mp4" width=180/>
+<video src="https://user-images.githubusercontent.com/27753696/180367381-c66c28eb-ada2-441f-9984-982465d9961d.mp4" width=180 />
 
 
