@@ -127,3 +127,12 @@ Current G-Buffer uses a simple L-Buffer where we store diffuse, ambient, and AO 
 
 ![DeferredDICEHDR01](https://user-images.githubusercontent.com/27753696/180127348-258047bc-7dda-4f63-bcd2-6da7e3d20906.png)
 
+## 07.22
+
+### Performance Comparison
+
+* Forward+
+
+https://user-images.githubusercontent.com/27753696/180360232-16222b72-3c3c-49ce-805f-bf4093dd1bf0.mp4
+
+
