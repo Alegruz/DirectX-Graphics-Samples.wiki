@@ -133,6 +133,19 @@ Current G-Buffer uses a simple L-Buffer where we store diffuse, ambient, and AO 
 
 * Forward+
 
-<video src="https://user-images.githubusercontent.com/27753696/180367381-c66c28eb-ada2-441f-9984-982465d9961d.mp4" width=180 />
+![Forward+Performance](https://user-images.githubusercontent.com/27753696/180367971-4d2fe8ad-7ede-41b7-9b99-1dc76b5308b5.gif)
 
+* Deferred Tiled
+
+![DeferredTiledPerformance](https://user-images.githubusercontent.com/27753696/180367979-8ea53b98-6b40-4e2d-84f6-ab7640e13618.gif)
+
+* Deferred Tiled using Compute Shader for shading (DICE version)
+
+![DeferredTiledComputeShaderPerformance](https://user-images.githubusercontent.com/27753696/180367985-d833daad-56bc-42bb-b00c-8adb511e17e8.gif)
+
+New flickering issue spotted in DICE's version
+
+* Deferred Clustered
+
+![DeferredClusteredPerformance](https://user-images.githubusercontent.com/27753696/180367994-e64dbcf2-7ffe-4851-a9ca-d9a2f6e2ef3f.gif)
 
