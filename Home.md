@@ -164,3 +164,18 @@ New flickering issue spotted in DICE's version
 
 ![DeferredClusteredPerformance](https://user-images.githubusercontent.com/27753696/180367994-e64dbcf2-7ffe-4851-a9ca-d9a2f6e2ef3f.gif)
 
+### Optimization
+
+#### Tiled Deferred Shading with 2.5 Light Culling
+
+Based on [Harada12](https://e8040b55-a-62cb3a1a-s-sites.googlegroups.com/site/takahiroharada/storage/2012SA_2.5DCulling.pdf?attachauth=ANoY7crz6LiGa4Pg6UUy3BMrqNfxng8akXQbQQmX6zfKc8so5lMDSGuVO7d6jpoWN5pr1vFTndtY8qGT_4VgMc5_ikexCrof0i9-4cYxoUCrbtswcuGC2w_0ymMqZ3x-WVQ-4XRkD1hMLi1KO3tNpXSf-TnE-o4R1rxKxAFzeK5RS6kXj5yAje2yHKcNQf8ugsHc0ZVZYyyqWNM9WY9rBjcnx37CgAArVwe1pHr9cDHeHe4rFWYXz_w%3D&attredirects=0).
+
+* Without 2.5 Culling
+
+![Without2_5Culling](https://user-images.githubusercontent.com/27753696/180391732-88ee1123-7b32-462b-adb4-937bf91c95cd.gif)
+
+* With 2.5 Culling
+
+![Uploading With2_5Culling.gif…]()
+
+Slightly better than the original deferred shading.
