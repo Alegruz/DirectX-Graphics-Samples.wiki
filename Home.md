@@ -129,6 +129,21 @@ Current G-Buffer uses a simple L-Buffer where we store diffuse, ambient, and AO 
 
 ## 07.22
 
+### DICE's Compute Shader-based Tiled Shading to Clustered Shading
+
+The original method uses a thread per pixel. However, the clustered shading has to perform depth slicing.
+
+I had two options:
+
+1. Perform a number of z slices threads per pixel
+2. Perform z slicing in a thread per pixel
+
+The first method was very inefficient for the shading was performed per pixel, per slice, which also resulted in incorrect shading results.
+
+The second method required too much group synchronization to calculate the cluster's min/max depth bounds to determine the bounding box.
+
+Clustered shading compute shader thus should only perform light culling and hashing.
+
 ### Performance Comparison
 
 * Forward+
