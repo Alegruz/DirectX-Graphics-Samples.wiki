@@ -176,6 +176,6 @@ Based on [Harada12](https://e8040b55-a-62cb3a1a-s-sites.googlegroups.com/site/ta
 
 * With 2.5 Culling
 
-![Uploading With2_5Culling.gif…]()
+![With2_5Culling](https://user-images.githubusercontent.com/27753696/180391873-20aaf429-2cc2-4947-874f-fe972654e3a5.gif)
 
 Slightly better than the original deferred shading.
