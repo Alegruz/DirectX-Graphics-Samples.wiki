@@ -183,3 +183,8 @@ Slightly better than the original deferred shading.
 ## 07.25
 
 Studied more advances in Forward+, Clustered Shading etc.
+
+## 07.26
+
+* Original flickering issue
+  * Occurs when resolving TAA
