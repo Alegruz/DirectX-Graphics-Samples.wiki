@@ -187,4 +187,4 @@ Studied more advances in Forward+, Clustered Shading etc.
 ## 07.26
 
 * Original flickering issue
-  * Occurs when resolving TAA
+  * Occurs when pixel shader in full-screen lighting phase fails to sample the lights.
