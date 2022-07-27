@@ -191,3 +191,35 @@ Studied more advances in Forward+, Clustered Shading etc.
   * Probable reason: Shadow map's depth and the coordinates doesn't match properly
 * AABB based culling
   * Based on [an article](https://wickedengine.net/2018/01/10/optimizing-tile-based-light-culling/) regarding tile-based culling, Tiled shading now uses AABB based culling rather than frustum culling
+
+## 07.27
+
+### Performance Comparison
+
+* Forward+
+
+![Forward+](https://user-images.githubusercontent.com/27753696/181140896-3ed42aa5-70df-439b-8a7f-437151936f50.gif)
+
+* Deferred Tiled
+
+![DeferredTiled](https://user-images.githubusercontent.com/27753696/181140919-68658832-d7df-4422-8ead-386535743dd2.gif)
+
+* Deferred Tiled DICE
+
+![DeferredTiledDice](https://user-images.githubusercontent.com/27753696/181140935-ed380b27-34bd-44d8-a033-1e58eb8d4c1b.gif)
+
+* Deferred Tiled DICE 2.5D Culling
+
+![DeferredTiledDice2_5D](https://user-images.githubusercontent.com/27753696/181140964-2dffe10f-5c2b-44c2-a045-449e0d199a94.gif)
+
+* Deferred Tiled DICE 2.5D Culling with AABB-based Culling
+
+![DeferredTiledDice2_5DAABB](https://user-images.githubusercontent.com/27753696/181141011-4158e4c8-6414-494c-a12f-3ce74d9bcb81.gif)
+
+* Deferred Tiled INTEL
+
+![DeferredTiledIntel](https://user-images.githubusercontent.com/27753696/181141026-5dcb8efd-eb27-4b5e-912a-dafab6a28816.gif)
+
+* Deferred Clustered
+
+![DeferredClustered](https://user-images.githubusercontent.com/27753696/181141041-37980f42-db21-4880-8e94-72c124dae79e.gif)
