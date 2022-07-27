@@ -188,3 +188,5 @@ Studied more advances in Forward+, Clustered Shading etc.
 
 * Original flickering issue
   * Occurs when pixel shader in full-screen lighting phase fails to sample the lights.
+* AABB based culling
+  * Based on [an article](https://wickedengine.net/2018/01/10/optimizing-tile-based-light-culling/) regarding tile-based culling, Tiled shading now uses AABB based culling rather than frustum culling
