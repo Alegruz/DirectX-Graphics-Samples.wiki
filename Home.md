@@ -225,3 +225,29 @@ Studied more advances in Forward+, Clustered Shading etc.
 ![DeferredClustered](https://user-images.githubusercontent.com/27753696/181141041-37980f42-db21-4880-8e94-72c124dae79e.gif)
 
 ## 07.28
+
+### Light Scalability Comparison
+
+#### Without Shadowing Cone Light
+
+![LightScalability](https://user-images.githubusercontent.com/27753696/181684418-cc5d7c17-2451-492d-b644-78efcbb1f87a.png)
+
+![LightScalabilityTiled](https://user-images.githubusercontent.com/27753696/181684423-32c03f48-0f60-4b76-8087-d622ea351c71.png)
+
+![LightScalabilityTiledCulled](https://user-images.githubusercontent.com/27753696/181684425-3a68b85b-ed0f-4961-bdea-daeeaa9bcd2d.png)
+
+![LightScalabilityClustered](https://user-images.githubusercontent.com/27753696/181684420-d2a2ca4d-b10c-4b9c-9f27-0bdfcbc55d44.png)
+
+#### With Shadowing Cone Light
+
+![LightScalabilityShadow](https://user-images.githubusercontent.com/27753696/181684422-de2b0da2-92d0-480a-ac6f-bcdcc0aa2c99.png)
+
+![LightScalabilityTiledShadow](https://user-images.githubusercontent.com/27753696/181684413-79b24dc3-84d5-4766-9000-48106a0c9830.png)
+
+![LightScalabilityTiledCulledShadow](https://user-images.githubusercontent.com/27753696/181684426-95cdc265-70d0-4d83-902f-10f13194705a.png)
+
+![LightScalabilityClusteredShadow](https://user-images.githubusercontent.com/27753696/181684421-32ac5f0f-7118-4c7f-ad3b-4f38baec565b.png)
+
+
+
+## 07.29
