@@ -248,6 +248,7 @@ Studied more advances in Forward+, Clustered Shading etc.
 
 ![LightScalabilityClusteredShadow](https://user-images.githubusercontent.com/27753696/181684421-32ac5f0f-7118-4c7f-ad3b-4f38baec565b.png)
 
-
-
 ## 07.29
+
+* 2.5D Culling was not working properly
+    * Z boundary issue fixed.
