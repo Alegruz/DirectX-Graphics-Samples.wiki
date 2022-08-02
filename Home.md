@@ -283,6 +283,22 @@ Studied more advances in Forward+, Clustered Shading etc.
 
 ![FrameDurationForwardNoDefault](https://user-images.githubusercontent.com/27753696/182324236-952e953e-f83e-449f-ab88-1bcf10969727.png)
 
+* Tiled
+
+![FrameDurationTiled](https://user-images.githubusercontent.com/27753696/182326224-5e971275-5d08-4379-a541-5d8bd5f1d028.png)
+
+* Tiled 2.5D Culling
+
+![FrameDurationTiled2_5D](https://user-images.githubusercontent.com/27753696/182326228-33ae3b60-408b-4ed1-bbb6-e35ab32f4fa8.png)
+
+* Tiled 2.5D, AABB-based Culling
+
+![FrameDurationTiled2_5DAABB](https://user-images.githubusercontent.com/27753696/182326230-2b07fb3f-e751-4e67-856a-b09e026afdcd.png)
+
+* Clustered
+
+![FrameDurationClustered](https://user-images.githubusercontent.com/27753696/182326232-3a8c3d19-5480-410f-8428-f33504749c01.png)
+
 #### Light Phase Duration
 
 ![LightPhaseDurationDeferred](https://user-images.githubusercontent.com/27753696/182324522-32d9e9c7-00ab-4ae1-8cac-c60539ae7902.png)
@@ -290,6 +306,22 @@ Studied more advances in Forward+, Clustered Shading etc.
 * Without Default
 
 ![LightPhaseDurationDeferredNoDefault](https://user-images.githubusercontent.com/27753696/182324526-8b0419c6-927b-4e7c-9959-3a3b21620dd6.png)
+
+* Tiled
+
+![LightPhaseDurationTiled](https://user-images.githubusercontent.com/27753696/182326771-eff57ce4-80fc-492e-a3b9-eaf2684d302e.png)
+
+* Tiled 2.5D Culling
+
+![LightPhaseDurationTiled2_5D](https://user-images.githubusercontent.com/27753696/182326772-f94247f4-5852-4419-b465-bfd21b4ff5a8.png)
+
+* Tiled 2.5D AABB-based Culling
+
+![LightPhaseDurationTiled2_5DAABB](https://user-images.githubusercontent.com/27753696/182326775-de1b96a1-7105-4672-b0f0-9b763dfeb30e.png)
+
+* Clustered
+
+![LightPhaseDurationClustered](https://user-images.githubusercontent.com/27753696/182326760-44dacb09-1968-4724-a833-687a9bddb23c.png)
 
 #### Render Color Duration
 
