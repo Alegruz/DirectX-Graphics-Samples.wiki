@@ -252,3 +252,64 @@ Studied more advances in Forward+, Clustered Shading etc.
 
 * 2.5D Culling was not working properly
     * Z boundary issue fixed.
+
+## 08.01
+
+## 08.02
+
+// total frame ms
+forward_y = [2.881333, 4.936, 8.500667]
+forward_plus_y = [1.524333, 1.852333, 2.635333]
+forward_plus_2_5_d_culling_y = [1.505, 1.890333, 2.625]
+forward_plus_culling_y = [1.379333, 1.637667, 2.179667]
+forward_clustered_y = [1.669333, 2.040333, 2.898333]
+deferred_y = [2.593, 4.045333, 6.870333]
+deferred_tiled_y = [1.545333, 1.898667, 2.49]
+deferred_tiled_2_5_d_culling_y = [1.582667, 1.901667, 2.515333]
+deferred_tiled_culling_y = [1.309333, 1.707, 2.123]
+deferred_tiled_dice_y = [1.614667, 1.878667, 2.463333]
+deferred_tiled_2_5_d_dice_culling_y = [1.569333, 1.870333, 2.508]
+deferred_tiled_dice_culling_y = [1.293, 1.697, 5.142507]
+deferred_tiled_intel_y = [1.512667, 1.846667, 5.410421]
+deferred_clustered = [1.714333, 2.063, 2.776333]
+
+// lighting phase
+deferred_y = [1.349, 2.690, 5.380667]
+deferred_tiled_y = [0.218, 0.429, 0.955]
+deferred_tiled_2_5_d_culling_y = [0.218, 0.429, 0.955]
+deferred_tiled_culling_y = [0.097, 0.240, 0.606]
+deferred_tiled_dice_y = [0.344, 0.529667, 1.196667]
+deferred_tiled_2_5_d_dice_culling_y = [0.253, 0.466, 1.193]
+deferred_tiled_dice_culling_y = [0.131, 0.272, 5.142507]
+deferred_tiled_intel_y = [0.247, 0.460, 5.410421]
+deferred_clustered = [0.135, 0.335, 0.814]
+
+// render
+forward_y = [1.860333, 3.927333, 7.455333]
+forward_plus_y = [0.345, 0.619, 1.444]
+forward_plus_2_5_d_culling_y = [0.345, 0.704, 1.471]
+forward_plus_culling_y = [0.219, 0.383, 1.003]
+forward_clustered_y = [0.258, 0.696667, 1.304333]
+deferred_y = [1.516, 2.858, 5.547667]
+deferred_tiled_y = [0.386, 0.596, 1.123]
+deferred_tiled_2_5_d_culling_y = [0.386, 0.596, 1.122]
+deferred_tiled_culling_y = [0.264, 0.408, 0.774]
+deferred_tiled_dice_y = [0.511, 0.697333, 1.364]
+deferred_tiled_2_5_d_dice_culling_y = [0.42, 0.633, 5.142507]
+deferred_tiled_dice_culling_y = [0.298, 0.439, 5.142507]
+deferred_tiled_intel_y = [0.414, 0.628, 5.410421]
+deferred_clustered = [0.302, 0.502667, 0.981667]
+
+// tiled / clustered
+forward_plus_y = [0.065, 0.066, 0.083, 8.298944]
+forward_plus_2_5_d_culling_y = [0.070, 0.072, 0.092]
+forward_plus_culling_y = [0.039, 0.042, 0.052]
+forward_clustered_y = [0.288, 0.353, 0.474]
+deferred_tiled_y = [0.065, 0.066, 0.083]
+deferred_tiled_2_5_d_culling_y = [0.070, 0.072, 0.092]
+deferred_tiled_culling_y = [0.039, 0.042, 0.052]
+deferred_tiled_dice_y = [0.344, 0.529667, 1.196667]
+deferred_tiled_2_5_d_dice_culling_y = [0.253, 0.466, 1.193]
+deferred_tiled_dice_culling_y = [0.131, 0.439, 5.142507]
+deferred_tiled_intel_y = [0.247, 0.460, 5.410421]
+deferred_clustered = [0.288, 0.353, 0.476333]
