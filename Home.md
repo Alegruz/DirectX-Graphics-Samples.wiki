@@ -255,61 +255,61 @@ Studied more advances in Forward+, Clustered Shading etc.
 
 ## 08.01
 
+* Fixing clustered shading
+
 ## 08.02
 
-// total frame ms
-forward_y = [2.881333, 4.936, 8.500667]
-forward_plus_y = [1.524333, 1.852333, 2.635333]
-forward_plus_2_5_d_culling_y = [1.505, 1.890333, 2.625]
-forward_plus_culling_y = [1.379333, 1.637667, 2.179667]
-forward_clustered_y = [1.669333, 2.040333, 2.898333]
-deferred_y = [2.593, 4.045333, 6.870333]
-deferred_tiled_y = [1.545333, 1.898667, 2.49]
-deferred_tiled_2_5_d_culling_y = [1.582667, 1.901667, 2.515333]
-deferred_tiled_culling_y = [1.309333, 1.707, 2.123]
-deferred_tiled_dice_y = [1.614667, 1.878667, 2.463333]
-deferred_tiled_2_5_d_dice_culling_y = [1.569333, 1.870333, 2.508]
-deferred_tiled_dice_culling_y = [1.293, 1.697, 5.142507]
-deferred_tiled_intel_y = [1.512667, 1.846667, 5.410421]
-deferred_clustered = [1.714333, 2.063, 2.776333]
+### Performance Comparison
 
-// lighting phase
-deferred_y = [1.349, 2.690, 5.380667]
-deferred_tiled_y = [0.218, 0.429, 0.955]
-deferred_tiled_2_5_d_culling_y = [0.218, 0.429, 0.955]
-deferred_tiled_culling_y = [0.097, 0.240, 0.606]
-deferred_tiled_dice_y = [0.344, 0.529667, 1.196667]
-deferred_tiled_2_5_d_dice_culling_y = [0.253, 0.466, 1.193]
-deferred_tiled_dice_culling_y = [0.131, 0.272, 5.142507]
-deferred_tiled_intel_y = [0.247, 0.460, 5.410421]
-deferred_clustered = [0.135, 0.335, 0.814]
+#### Frame Duration
 
-// render
-forward_y = [1.860333, 3.927333, 7.455333]
-forward_plus_y = [0.345, 0.619, 1.444]
-forward_plus_2_5_d_culling_y = [0.345, 0.704, 1.471]
-forward_plus_culling_y = [0.219, 0.383, 1.003]
-forward_clustered_y = [0.258, 0.696667, 1.304333]
-deferred_y = [1.516, 2.858, 5.547667]
-deferred_tiled_y = [0.386, 0.596, 1.123]
-deferred_tiled_2_5_d_culling_y = [0.386, 0.596, 1.122]
-deferred_tiled_culling_y = [0.264, 0.408, 0.774]
-deferred_tiled_dice_y = [0.511, 0.697333, 1.364]
-deferred_tiled_2_5_d_dice_culling_y = [0.42, 0.633, 5.142507]
-deferred_tiled_dice_culling_y = [0.298, 0.439, 5.142507]
-deferred_tiled_intel_y = [0.414, 0.628, 5.410421]
-deferred_clustered = [0.302, 0.502667, 0.981667]
+* All Pipelines
 
-// tiled / clustered
-forward_plus_y = [0.065, 0.066, 0.083, 8.298944]
-forward_plus_2_5_d_culling_y = [0.070, 0.072, 0.092]
-forward_plus_culling_y = [0.039, 0.042, 0.052]
-forward_clustered_y = [0.288, 0.353, 0.474]
-deferred_tiled_y = [0.065, 0.066, 0.083]
-deferred_tiled_2_5_d_culling_y = [0.070, 0.072, 0.092]
-deferred_tiled_culling_y = [0.039, 0.042, 0.052]
-deferred_tiled_dice_y = [0.344, 0.529667, 1.196667]
-deferred_tiled_2_5_d_dice_culling_y = [0.253, 0.466, 1.193]
-deferred_tiled_dice_culling_y = [0.131, 0.439, 5.142507]
-deferred_tiled_intel_y = [0.247, 0.460, 5.410421]
-deferred_clustered = [0.288, 0.353, 0.476333]
+![FrameDurationAll](https://user-images.githubusercontent.com/27753696/182324221-839237d2-7fe3-4c48-ab39-9f599e58fe6d.png)
+
+* Only Deferred
+
+![FrameDurationDeferred](https://user-images.githubusercontent.com/27753696/182324230-3fdc2b32-5170-4d52-a276-cc265353c2ed.png)
+
+* Only Deferred without Default Deferred
+
+![FrameDurationDeferredNoDefault](https://user-images.githubusercontent.com/27753696/182324232-d522c9d3-0fc5-48a8-a376-4f717866122a.png)
+
+* Only Forward
+
+![FrameDurationForward](https://user-images.githubusercontent.com/27753696/182324947-a9ed6bad-cfa2-4b94-b08c-a8309aaab1af.png)
+
+* Only Forward without Default Forward
+
+![FrameDurationForwardNoDefault](https://user-images.githubusercontent.com/27753696/182324236-952e953e-f83e-449f-ab88-1bcf10969727.png)
+
+#### Light Phase Duration
+
+![LightPhaseDurationDeferred](https://user-images.githubusercontent.com/27753696/182324522-32d9e9c7-00ab-4ae1-8cac-c60539ae7902.png)
+
+* Without Default
+
+![LightPhaseDurationDeferredNoDefault](https://user-images.githubusercontent.com/27753696/182324526-8b0419c6-927b-4e7c-9959-3a3b21620dd6.png)
+
+#### Render Color Duration
+
+* All Pipelines
+
+![RenderColorDurationAll](https://user-images.githubusercontent.com/27753696/182325013-52bf1235-5f14-481f-9ceb-2dbb2c4d39de.png)
+
+* Only Deferred
+
+![RenderColorDurationDeferred](https://user-images.githubusercontent.com/27753696/182325017-a7894ad9-7dd4-47de-a36b-bfee5f66a206.png)
+
+* Only Deferred without Default Deferred
+
+![RenderColorDurationDeferredNoDefault](https://user-images.githubusercontent.com/27753696/182325020-4e550b0c-0ecb-4aef-9812-e40ba0537bea.png)
+
+* Only Forward
+
+![RenderColorDurationForward](https://user-images.githubusercontent.com/27753696/182325022-3554b4b0-75f6-4289-91fa-223fc997713b.png)
+
+![RenderColorDurationForwardNoDefault](https://user-images.githubusercontent.com/27753696/182325091-b608e168-0e2e-4c73-8726-064d9de5c515.png)
+
+
+
