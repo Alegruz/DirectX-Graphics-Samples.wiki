@@ -309,6 +309,8 @@ Studied more advances in Forward+, Clustered Shading etc.
 
 ![RenderColorDurationForward](https://user-images.githubusercontent.com/27753696/182325022-3554b4b0-75f6-4289-91fa-223fc997713b.png)
 
+* Only Forward without Default Forward
+
 ![RenderColorDurationForwardNoDefault](https://user-images.githubusercontent.com/27753696/182325091-b608e168-0e2e-4c73-8726-064d9de5c515.png)
 
 
