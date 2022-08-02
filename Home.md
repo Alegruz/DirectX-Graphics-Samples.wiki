@@ -345,6 +345,22 @@ Studied more advances in Forward+, Clustered Shading etc.
 
 ![RenderColorDurationForwardNoDefault](https://user-images.githubusercontent.com/27753696/182325091-b608e168-0e2e-4c73-8726-064d9de5c515.png)
 
+* Tiled
+
+![RenderColorDurationTiled](https://user-images.githubusercontent.com/27753696/182327414-518c4070-5a6c-410c-af5f-145ad5e5a786.png)
+
+* Tiled 2.5D Culling
+
+![RenderColorDurationTiled2_5D](https://user-images.githubusercontent.com/27753696/182327420-cb94814a-fa4f-4c44-bf24-da4e2f46370c.png)
+
+* Tiled 2.5D AABB-based Culling
+
+![RenderColorDurationTiled2_5DAABB](https://user-images.githubusercontent.com/27753696/182327424-67ac06dc-1593-4343-9969-97f82c06be23.png)
+
+* Clustered
+
+![RenderColorDurationClustered](https://user-images.githubusercontent.com/27753696/182327426-53807dda-9e0d-4dc6-958a-a117bdd8107b.png)
+
 #### Tile / Cluster Assignment Duration
 
 * All Pipelines
@@ -359,4 +375,19 @@ Studied more advances in Forward+, Clustered Shading etc.
 
 ![TileClusterAssignmentDurationForward](https://user-images.githubusercontent.com/27753696/182325382-87f5f61f-11bf-4fa1-9cb9-e605aff7c4f9.png)
 
+* Tiled
+
+![TileClusterAssignmentDurationTiled](https://user-images.githubusercontent.com/27753696/182327926-1eff58a4-63bb-46cb-bea1-4a266f9d6a7f.png)
+
+* Tiled 2.5D Culling
+
+![TileClusterAssignmentDurationTiled2_5D](https://user-images.githubusercontent.com/27753696/182327931-d054f9fe-1332-464d-9b6d-22488917f260.png)
+
+* Tiled 2.5D AABB-based Culling
+
+![TileClusterAssignmentDurationTiled2_5DAABB](https://user-images.githubusercontent.com/27753696/182327934-71f061cf-8558-411a-b9e9-1d464b956a04.png)
+
+* Clustered
+
+![TileClusterAssignmentDurationClustered](https://user-images.githubusercontent.com/27753696/182327939-7a5fd3de-a1c4-4fe0-8f24-63be5d1ab84d.png)
 
