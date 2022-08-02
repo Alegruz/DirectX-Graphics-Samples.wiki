@@ -313,5 +313,18 @@ Studied more advances in Forward+, Clustered Shading etc.
 
 ![RenderColorDurationForwardNoDefault](https://user-images.githubusercontent.com/27753696/182325091-b608e168-0e2e-4c73-8726-064d9de5c515.png)
 
+#### Tile / Cluster Assignment Duration
+
+* All Pipelines
+
+![TileClusterAssignmentDurationAll](https://user-images.githubusercontent.com/27753696/182325374-245913c1-332c-43eb-bf09-cfb647b7f75c.png)
+
+* Only Deferred
+
+![TileClusterAssignmentDurationDeferred](https://user-images.githubusercontent.com/27753696/182325379-8d6db9c6-d353-4c4b-ab42-20e4937d2192.png)
+
+* Only Forward
+
+![TileClusterAssignmentDurationForward](https://user-images.githubusercontent.com/27753696/182325382-87f5f61f-11bf-4fa1-9cb9-e605aff7c4f9.png)
 
 
