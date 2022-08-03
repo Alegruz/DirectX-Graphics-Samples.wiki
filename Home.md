@@ -1113,6 +1113,37 @@ Studied more advances in Forward+, Clustered Shading etc.
 </tbody>
 </table>
 
+### Normal without Encoding
+
+<table>
+<thead>
+<tr>
+<td>MRTs</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">R</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">G</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">B</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:black">A</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT 1</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">WS Normal.X R8</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">WS Normal.Y G8</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">WS Normal.Z B8</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white">Glossiness A8</td>
+</tr>
+</tbody>
+</table>
+
+* Forward Clustered without Normal Encoding
+
+![FCNoEncoding](https://user-images.githubusercontent.com/27753696/182577524-ea12eac9-99c9-491e-950b-3650eb189b1f.gif)
+
+* Deferred Clustered without Normal Encoding
+
+![DCNoEncoding](https://user-images.githubusercontent.com/27753696/182577533-faa1358f-8ca2-436d-866a-6a3768e1c073.gif)
+
 ### Baseline Normal Encoding
 
 [Source](https://aras-p.info/texts/CompactNormalStorage.html)
@@ -1156,8 +1187,5 @@ half3 BaseDecode(half4 enc)
 
 * Forward Clustered Baseline Normal Encoding
 
-![FCBaseline](https://user-images.githubusercontent.com/27753696/182575410-1e128c14-92d8-4aa4-ba94-7c52766aa782.gif)
-
 * Deferred Clustered Baseline Normal Encoding
 
-![DCBaseline](https://user-images.githubusercontent.com/27753696/182575396-c9a76c11-c36c-466c-b0f8-adba515ffb5d.gif)
