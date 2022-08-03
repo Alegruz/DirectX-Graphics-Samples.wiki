@@ -1153,3 +1153,11 @@ half3 BaseDecode(half4 enc)
     return enc.xyz * 2.0 - 1.0;
 }
 ```
+
+* Forward Clustered Baseline Normal Encoding
+
+![FCBaseline](https://user-images.githubusercontent.com/27753696/182575410-1e128c14-92d8-4aa4-ba94-7c52766aa782.gif)
+
+* Deferred Clustered Baseline Normal Encoding
+
+![DCBaseline](https://user-images.githubusercontent.com/27753696/182575396-c9a76c11-c36c-466c-b0f8-adba515ffb5d.gif)
