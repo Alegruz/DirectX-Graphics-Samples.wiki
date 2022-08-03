@@ -1086,7 +1086,6 @@ Studied more advances in Forward+, Clustered Shading etc.
 </thead>
 <tbody>
 <tr>
-<tr>
 <td>DS</td>
 <td colspan="3" style="background-color:rgba(127, 127, 127, 0.5); color:white">Depth D24</td>
 <td style="background-color:rgba(255, 255, 255, 0.5); color:white">Stencil S8</td>
@@ -1104,6 +1103,7 @@ Studied more advances in Forward+, Clustered Shading etc.
 <td style="background-color:rgba(0, 0, 255, 0.5); color:white">Z Sign B8</td>
 <td style="background-color:rgba(255, 255, 255, 0.5); color:white">Glossiness A8</td>
 </tr>
+<tr>
 <td>RT 2</td>
 <td style="background-color:rgba(255, 0, 0, 0.5); color:white">Diffuse Albedo.R R8</td>
 <td style="background-color:rgba(0, 255, 0, 0.5); color:white">Diffuse Albedo.G G8</td>
@@ -1112,3 +1112,44 @@ Studied more advances in Forward+, Clustered Shading etc.
 </tr>
 </tbody>
 </table>
+
+### Baseline Normal Encoding
+
+[Source](https://aras-p.info/texts/CompactNormalStorage.html)
+
+<table>
+<thead>
+<tr>
+<td>MRTs</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">R</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">G</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">B</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:black">A</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT 1</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">WS Normal.X R8</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">WS Normal.Y G8</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">WS Normal.Z B8</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white">Glossiness A8</td>
+</tr>
+</tbody>
+</table>
+
+Encoding:
+
+```c
+half4 BaseEncode(half3 n)
+{
+    return half4(n.xyz * 0.5 + 0.5, 0.0);
+}
+```
+
+```c
+half3 BaseDecode(half4 enc)
+{
+    return enc.xyz * 2.0 - 1.0;
+}
+```
