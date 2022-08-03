@@ -259,7 +259,7 @@ Studied more advances in Forward+, Clustered Shading etc.
 
 ## 08.02
 
-### Performance Comparison
+### Light Scalability Comparison
 
 #### Frame Duration
 
@@ -390,4 +390,105 @@ Studied more advances in Forward+, Clustered Shading etc.
 * Clustered
 
 ![TileClusterAssignmentDurationClustered](https://user-images.githubusercontent.com/27753696/182327939-7a5fd3de-a1c4-4fe0-8f24-63be5d1ab84d.png)
+
+### Performance Comparison
+
+#### Frame Duration
+
+* All Pipelines
+
+![FrameDurationBarAll](https://user-images.githubusercontent.com/27753696/182502032-511cb068-6300-42d9-a67a-026e86672379.png)
+
+* Deferred
+
+![FrameDurationBarDeferred](https://user-images.githubusercontent.com/27753696/182502035-44a908f3-1a20-475e-948f-b8924ba5fe57.png)
+
+* Deferred without Default
+
+![FrameDurationBarDeferredNoDefault](https://user-images.githubusercontent.com/27753696/182502036-ac5e53f0-8a1a-47c0-b6fb-6df00dad130b.png)
+
+* Forward
+
+![FrameDurationBarForward](https://user-images.githubusercontent.com/27753696/182502037-09d1fe35-f8b9-4883-b7d5-f92c03d1400c.png)
+
+* Forward without Default
+
+![FrameDurationBarForwardNoDefault](https://user-images.githubusercontent.com/27753696/182502038-1aeec47c-9b12-4d1e-bcd0-7655edc53e57.png)
+
+#### Light Phase Duration
+
+* All Pipelines (Deferred)
+
+![LightPhaseDurationBarAll](https://user-images.githubusercontent.com/27753696/182503588-4798c4ce-65ff-41fc-b687-a554c3992c11.png)
+
+* Without Default
+
+![LightPhaseDurationBarAllNoDefault](https://user-images.githubusercontent.com/27753696/182503591-1b406154-d747-4223-b478-4a700501c892.png)
+
+* Tiled
+
+![LightPhaseDurationBarTiled](https://user-images.githubusercontent.com/27753696/182503593-ebfb03b0-9597-49e6-8417-2d666829b756.png)
+
+* Clustered
+
+![LightPhaseDurationBarClustered](https://user-images.githubusercontent.com/27753696/182503592-d547d657-10f3-4511-8f00-739442876bc9.png)
+
+#### Render Color Duration
+
+* All Pipelines
+
+![RenderColorDurationBarAll](https://user-images.githubusercontent.com/27753696/182503770-e7b2441e-fd8a-4e5d-937c-d2551c6d2f7f.png)
+
+* Deferred
+
+![RenderColorDurationBarDeferred](https://user-images.githubusercontent.com/27753696/182503775-e4dfae38-8732-42ff-a8ab-6341ec0f87e3.png)
+
+* Deferred without Default
+
+![RenderColorDurationBarDeferredNoDefault](https://user-images.githubusercontent.com/27753696/182503777-ad3d8714-52fb-43ba-a475-0c904818d373.png)
+
+* Forward
+
+![RenderColorDurationBarForward](https://user-images.githubusercontent.com/27753696/182503778-a42ee7fc-6787-42a7-b56d-5c31768587cc.png)
+
+* Forward without Default
+
+![RenderColorDurationBarForwardNoDefault](https://user-images.githubusercontent.com/27753696/182503784-f34b49ba-e0a8-4dc3-9298-ebf7cd447a55.png)
+
+* Tiled
+
+![RenderColorDurationBarTiled](https://user-images.githubusercontent.com/27753696/182503785-362d4294-cef3-441c-a1ea-1ed317b52474.png)
+
+* Tiled without Shading
+
+![RenderColorDurationBarTiledNoShading](https://user-images.githubusercontent.com/27753696/182503787-46c2f49a-c2b4-4f6c-9047-973b1adcacaf.png)
+
+* Clustered
+![RenderColorDurationBarClustered](https://user-images.githubusercontent.com/27753696/182503773-7bb69780-ea92-4eda-ab15-10e9237b0a8a.png)
+
+#### Tile / Cluster Assignment Duration
+
+* All Pipelines
+
+![TileClusterAssignmentDurationBarAll](https://user-images.githubusercontent.com/27753696/182503913-d4a12922-fa92-4a96-b72e-b155cc977650.png)
+
+* Deferred
+
+![TileClusterAssignmentDurationBarDeferred](https://user-images.githubusercontent.com/27753696/182503918-a2908607-fd21-444c-87a0-e2b331959dbe.png)
+
+* Deferred without Shading
+
+![TileClusterAssignmentDurationBarDeferredNoShading](https://user-images.githubusercontent.com/27753696/182503919-2491036f-62ef-44eb-93b4-80b2596a00c9.png)
+
+* Forward
+
+![TileClusterAssignmentDurationBarForward](https://user-images.githubusercontent.com/27753696/182503922-20d72f03-afe4-440f-a3ba-ed8e91946486.png)
+
+* Tiled
+
+![TileClusterAssignmentDurationBarTiled](https://user-images.githubusercontent.com/27753696/182503924-c2e8cb38-052c-4eeb-9bd1-2b265c9496a1.png)
+
+* Clustered
+
+![TileClusterAssignmentDurationBarClustered](https://user-images.githubusercontent.com/27753696/182503916-5dda0805-a25f-428b-8509-2bf4430e797f.png)
 
