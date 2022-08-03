@@ -1187,5 +1187,9 @@ half3 BaseDecode(half4 enc)
 
 * Forward Clustered Baseline Normal Encoding
 
+![FCBaseline](https://user-images.githubusercontent.com/27753696/182578275-bc1220fe-93af-408c-b8a5-0bb4b707311b.gif)
+
 * Deferred Clustered Baseline Normal Encoding
+
+![DCBaseline](https://user-images.githubusercontent.com/27753696/182578260-cc6d2dd5-0a5d-4f09-90c9-fd05520f2cf5.gif)
 
