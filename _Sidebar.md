@@ -1,5 +1,5 @@
-* [Home]()
-* Efficient Rendering Study Notes
+* [Home](https://github.com/Alegruz/DirectX-Graphics-Samples/wiki)
+* [Efficient Rendering Study Notes](https://alegruz.github.io/Notes/2022/07/English/EfficientRenderingStudyNotes.html)
 
 # Logs
 
@@ -11,4 +11,4 @@
 
 ## August
 
-* [08.02 - 08.08]
+* [08.02 - 08.08](https://github.com/Alegruz/DirectX-Graphics-Samples/wiki/Log:-08.02---08.08)
