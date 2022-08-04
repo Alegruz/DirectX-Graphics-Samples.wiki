@@ -1161,9 +1161,9 @@ Studied more advances in Forward+, Clustered Shading etc.
 <tbody>
 <tr>
 <td>RT 1</td>
-<td style="background-color:rgba(255, 0, 0, 0.5); color:white">WS Normal.X R8</td>
-<td style="background-color:rgba(0, 255, 0, 0.5); color:white">WS Normal.Y G8</td>
-<td style="background-color:rgba(0, 0, 255, 0.5); color:white">WS Normal.Z B8</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">Encoded Normal.X R8</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">Encoded Normal.Y G8</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">Encoded Normal.Z B8</td>
 <td style="background-color:rgba(255, 255, 255, 0.5); color:white">Glossiness A8</td>
 </tr>
 </tbody>
@@ -1209,9 +1209,9 @@ half3 BaseDecode(half4 enc)
 <tbody>
 <tr>
 <td>RT 1</td>
-<td style="background-color:rgba(255, 0, 0, 0.5); color:white">WS Normal.X R8</td>
-<td style="background-color:rgba(0, 255, 0, 0.5); color:white">WS Normal.Y G8</td>
-<td style="background-color:rgba(0, 0, 255, 0.5); color:white">WS Normal.Z B8</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">VS Normal.X R8</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">VS Normal.Y G8</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">B8</td>
 <td style="background-color:rgba(255, 255, 255, 0.5); color:white">Glossiness A8</td>
 </tr>
 </tbody>
@@ -1227,7 +1227,7 @@ half4 BaseEncode(half3 vsNormal)
 ```
 
 ```c
-half3 BaseDecode(half2 enc, , float4x4 invViewMatrix)
+half3 BaseDecode(half2 enc, float4x4 invViewMatrix)
 {
     half3 wsNormal;
     wsNormal.xy = enc * 2.0 - 1.0;
@@ -1244,5 +1244,66 @@ half3 BaseDecode(half2 enc, , float4x4 invViewMatrix)
 * Deferred Clustered View Space Normal Z Reconstruction Encoding
 
 ![DCViewSpaceZReconstruction](https://user-images.githubusercontent.com/27753696/182745923-0f9698d3-cd44-4117-b63b-4f4f865469c8.gif)
+
+### Spherical Coordinates
+
+[Source](https://aras-p.info/texts/CompactNormalStorage.html)
+
+<table>
+<thead>
+<tr>
+<td>MRTs</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">R</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">G</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">B</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:black">A</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT 1</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">Encoded Normal.X R8</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">Encoded Normal.Y G8</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">Encoded Normal.Z B8</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white">Glossiness A8</td>
+</tr>
+</tbody>
+</table>
+
+Encoding:
+
+```c
+half4 BaseEncode(half3 n)
+{
+    return half4((half2(atan2(n.y, n.x) / PI_F, n.z) + 1.0) * 0.5, 0.0, 0.0);
+}
+```
+
+```c
+half3 BaseDecode(half2 enc)
+{
+    half2 ang = enc * 2.0 - 1.0;
+    half2 scth;
+    sincos(ang.x * PI_F, scth.x, scth.y);
+    half2 scphi = half2(sqrt(1.0 - ang.y * ang.y), ang.y);
+    return half3(scth.y * scphi.x, scth.x * scphi.x, scphi.y);
+}
+```
+
+#### Result
+
+* Forward Clustered Spherical Coordinates Normal Encoding
+
+![FCSphericalCoordinates](https://user-images.githubusercontent.com/27753696/182747941-4c284fc2-c026-4736-8788-7268c324abd2.gif)
+
+* Deferred Clustered Spherical Coordinates Normal Encoding
+
+![DCSphericalCoordinates](https://user-images.githubusercontent.com/27753696/182747922-a7f7b27a-b1d3-4dbf-928a-5b146e8f7047.gif)
+
+#### Normals
+
+![FCSphericalCoordinatesNormal](https://user-images.githubusercontent.com/27753696/182747947-b7e719a4-2463-44fd-beef-c5ba8a6da2f7.gif)
+
+![DCSphericalCoordinatesNormal](https://user-images.githubusercontent.com/27753696/182747949-fd67eaa5-b66e-4620-9847-6105cf951f26.gif)
 
 
