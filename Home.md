@@ -1190,6 +1190,59 @@ half3 BaseDecode(half4 enc)
 ![FCBaseline](https://user-images.githubusercontent.com/27753696/182578275-bc1220fe-93af-408c-b8a5-0bb4b707311b.gif)
 
 * Deferred Clustered Baseline Normal Encoding
+![FCViewSpaceZReconstruction](https://user-images.githubusercontent.com/27753696/182745930-ec9e3b1f-8847-4bb5-bede-6fb86fb4657b.gif)
 
-![DCBaseline](https://user-images.githubusercontent.com/27753696/182578260-cc6d2dd5-0a5d-4f09-90c9-fd05520f2cf5.gif)
+### View Space Normal X Y, Z Reconstruction
+
+[Source](https://aras-p.info/texts/CompactNormalStorage.html)
+
+<table>
+<thead>
+<tr>
+<td>MRTs</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">R</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">G</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">B</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:black">A</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT 1</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">WS Normal.X R8</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">WS Normal.Y G8</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">WS Normal.Z B8</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white">Glossiness A8</td>
+</tr>
+</tbody>
+</table>
+
+Encoding:
+
+```c
+half4 BaseEncode(half3 vsNormal)
+{
+    return half4(vsNormal.xy * 0.5 + 0.5, 0.0, 0.0);
+}
+```
+
+```c
+half3 BaseDecode(half2 enc, , float4x4 invViewMatrix)
+{
+    half3 wsNormal;
+    wsNormal.xy = enc * 2.0 - 1.0;
+    wsNormal.z = sqrt(1.0 - dot(wsNormal.xy, wsNormal.xy));
+    wsNormal = mul(invViewMatrix, float4(wsNormal, 0.0)).xyz;
+    return wsNormal;
+}
+```
+
+* Forward Clustered View Space Normal Z Reconstruction Encoding
+
+![FCViewSpaceZReconstruction](https://user-images.githubusercontent.com/27753696/182746009-cc8ba969-3864-4a0f-8cb0-e82a7d04b3a0.gif)
+
+* Deferred Clustered View Space Normal Z Reconstruction Encoding
+
+![DCViewSpaceZReconstruction](https://user-images.githubusercontent.com/27753696/182745923-0f9698d3-cd44-4117-b63b-4f4f865469c8.gif)
+
 
