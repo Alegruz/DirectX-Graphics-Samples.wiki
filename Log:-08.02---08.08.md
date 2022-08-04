@@ -879,7 +879,7 @@
 
 ### Result
 
-* Forward Clustered without Normal Encoding
+* Forward Clustered Reference
 
 ![FCNoEncoding](https://user-images.githubusercontent.com/27753696/182764214-27e5badf-ca60-47e8-9c5c-8f4bc7ce33dc.gif)
 
@@ -889,7 +889,7 @@
 
 ### Normals
 
-* Forward Clustered without Normal Encoding
+* Forward Clustered Reference
 
 ![FCNoEncodingNormal](https://user-images.githubusercontent.com/27753696/182764242-761fcfc8-38bf-46f3-af4a-05fc8b1054a8.gif)
 
@@ -940,7 +940,7 @@ half3 BaseDecode(half4 enc)
 
 ### Result
 
-* Forward Clustered Baseline Normal Encoding
+* Forward Clustered Reference
 
 ![FCBaseline](https://user-images.githubusercontent.com/27753696/182770114-836434ca-c06e-40ac-a255-fec98488ef92.gif)
 
@@ -950,7 +950,7 @@ half3 BaseDecode(half4 enc)
 
 ### Normals
 
-* Forward Clustered Baseline Normal Encoding
+* Forward Clustered Reference
 
 ![FCBaselineNormal](https://user-images.githubusercontent.com/27753696/182770137-91677f66-fa34-4379-bb10-27626d9e0bfa.gif)
 
@@ -1006,7 +1006,7 @@ half3 BaseDecode(half2 enc, float4x4 invViewMatrix)
 
 ### Result
 
-* Forward Clustered View Space Normal Z Reconstruction Encoding
+* Forward Clustered Reference
 
 ![FCViewSpaceNormalZReconstruction](https://user-images.githubusercontent.com/27753696/182770518-88ab5134-0005-4b97-b9ee-a45e2ae8e087.gif)
 
@@ -1016,7 +1016,7 @@ half3 BaseDecode(half2 enc, float4x4 invViewMatrix)
 
 ### Normals
 
-* Forward Clustered View Space Normal Z Reconstruction Encoding
+* Forward Clustered Reference
 
 ![FCViewSpaceNormalZReconstructionNormal](https://user-images.githubusercontent.com/27753696/182770511-1259957f-9194-479d-8b64-869ad339af48.gif)
 
@@ -1043,7 +1043,7 @@ half3 BaseDecode(half2 enc, float4x4 invViewMatrix)
 <td>RT 1</td>
 <td style="background-color:rgba(255, 0, 0, 0.5); color:white">Encoded Normal.X R8</td>
 <td style="background-color:rgba(0, 255, 0, 0.5); color:white">Encoded Normal.Y G8</td>
-<td style="background-color:rgba(0, 0, 255, 0.5); color:white">Encoded Normal.Z B8</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">B8</td>
 <td style="background-color:rgba(255, 255, 255, 0.5); color:white">Glossiness A8</td>
 </tr>
 </tbody>
@@ -1071,7 +1071,7 @@ half3 BaseDecode(half2 enc)
 
 ### Result
 
-* Forward Clustered Spherical Coordinates Normal Encoding
+* Forward Clustered Reference
 
 ![FCSphericalCoordinates](https://user-images.githubusercontent.com/27753696/182747941-4c284fc2-c026-4736-8788-7268c324abd2.gif)
 
@@ -1081,7 +1081,7 @@ half3 BaseDecode(half2 enc)
 
 ### Normals
 
-* Forward Clustered Spherical Coordinates Normal Encoding
+* Forward Clustered Reference
 
 ![FCSphericalCoordinatesNormal](https://user-images.githubusercontent.com/27753696/182747947-b7e719a4-2463-44fd-beef-c5ba8a6da2f7.gif)
 
@@ -1089,4 +1089,122 @@ half3 BaseDecode(half2 enc)
 
 ![DCSphericalCoordinatesNormal](https://user-images.githubusercontent.com/27753696/182747949-fd67eaa5-b66e-4620-9847-6105cf951f26.gif)
 
+
+## Spheremap Transform
+
+[Source](https://aras-p.info/texts/CompactNormalStorage.html)
+
+<table>
+<thead>
+<tr>
+<td>MRTs</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">R</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">G</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">B</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:black">A</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT 1</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">Encoded Normal.X R8</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">Encoded Normal.Y G8</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">B8</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white">Glossiness A8</td>
+</tr>
+</tbody>
+</table>
+
+### Cry Engine 3
+
+Encoding:
+
+```c
+half2 BaseEncode(half3 n)
+{
+    half2 enc = normalize(n.xy) * (sqrt(-n.z * 0.5 + 0.5));
+    enc = enc * 0.5 + 0.5;
+    return enc;
+}
+```
+
+```c
+half3 BaseDecode(half2 enc, float4x4 invViewMatrix)
+{
+    half4 nn = half4(enc, 0.0, 0.0) * half4(2.0, 2.0, 0.0, 0.0) + half4(-1.0, -1.0, 1.0, -1.0);
+    half l = dot(nn.xyz, -nn.xyw);
+    l = l < 0.0f ? FLT_MIN : l;
+    nn.z = l;
+    nn.xy *= sqrt(l);
+    half3 n = nn.xyz * 2.0 + half3(0.0, 0.0, -1.0);
+    n = normalize(mul(invViewMatrix, float4(n, 0.0))).xyz;
+    return n;
+}
+```
+
+#### Result
+
+* Forward Clustered Reference
+
+![FCSpheremapTransformCrysis](https://user-images.githubusercontent.com/27753696/182777709-3d33ea6d-913f-4420-bcd1-9a37a4387590.gif)
+
+* Deferred Clustered Spheremap Transform Normal Encoding
+
+![DCSpheremapTransformCrysis](https://user-images.githubusercontent.com/27753696/182777680-f58aa708-aac1-4c77-b27f-e20f48cfa0a5.gif)
+
+#### Normals
+
+* Forward Clustered Reference
+
+![FCSpheremapTransformCrysisNormal](https://user-images.githubusercontent.com/27753696/182777702-50ffb94e-239e-4470-9e33-9083756f721a.gif)
+
+* Deferred Clustered Spheremap Transform Normal Encoding
+
+![DCSpheremapTransformCrysisNormal](https://user-images.githubusercontent.com/27753696/182777693-27210fb0-a0cc-489c-bd85-8658c933e294.gif)
+
+### Lambert Azimuthal Equal-Area Projection
+
+Encoding:
+
+```c
+half2 BaseEncode(half3 n)
+{
+    half f = sqrt(8.0 * n.z + 8.0);
+    return n.xy / f + 0.5;
+}
+```
+
+```c
+half3 BaseDecode(half2 enc, float4x4 invViewMatrix)
+{
+    half2 fenc = enc * 4.0 - 2.0;
+    half f = dot(fenc, fenc);
+    half g = sqrt(1.0 - f / 4.0);
+    half3 n;
+    n.xy = fenc * g;
+    n.z = 1.0 - f / 2.0;
+    n = normalize(mul(invViewMatrix, float4(n, 0.0))).xyz;
+    return n;
+}
+```
+
+#### Result
+
+* Forward Clustered Reference
+
+![FCSpheremapTransformLambert](https://user-images.githubusercontent.com/27753696/182779621-af34e156-a936-4cf6-b0f1-c7cf70dcfc69.gif)
+
+* Deferred Clustered Spheremap Transform Normal Encoding
+
+![DCSpheremapTransformLambert](https://user-images.githubusercontent.com/27753696/182779607-058a4521-e613-43ba-8468-c83782a67e3f.gif)
+
+#### Normals
+
+* Forward Clustered Reference
+
+![FCSpheremapTransformLambertNormal](https://user-images.githubusercontent.com/27753696/182779629-a09d76c3-77d4-489e-8a5b-56083871391c.gif)
+
+* Deferred Clustered Spheremap Transform Normal Encoding
+
+![DCSpheremapTransformLambertNormal](https://user-images.githubusercontent.com/27753696/182779596-b98e995b-54ae-48e9-b895-24d23b2720c4.gif)
 
