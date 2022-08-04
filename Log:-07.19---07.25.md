@@ -1,0 +1,146 @@
+# 07.19
+
+* Improved clustered shading by normalizing depth
+
+## Forward Shading
+
+* Forward+ (Forward Shading + Tiled Shading)
+
+![Forward+](https://user-images.githubusercontent.com/27753696/179674993-0115d56e-38a1-4b20-a863-7481b529bdf7.png)
+
+## Deferred Shading
+
+* Tiled Shading
+
+![DeferredClustered](https://user-images.githubusercontent.com/27753696/179674985-c059c216-1c18-4439-9aba-922ab9e9cebc.png)
+
+* Clustered Shading (Frustum based)
+
+![DeferredTiled](https://user-images.githubusercontent.com/27753696/179674991-9d2313fe-f13c-4177-86a8-333abac2f604.png)
+
+* CPU-Based Clustered Shading (World space based) (Failing)
+
+![DeferredClusteredCpu](https://user-images.githubusercontent.com/27753696/179675407-e4963e87-8c95-43ef-8b78-bd2dc36832d7.png)
+
+## References
+
+* [Clustered Deferred and Forward Shading](https://diglib.eg.org/bitstream/handle/10.2312/EGGH.HPG12.087-096/087-096.pdf?sequence=1&isAllowed=y). Ola Olsson, Markus Billeter, Ulf Assarsson.
+* [Clustered Shading](https://www.humus.name/index.php?page=3D). Emil Persson.
+* [A Primer on Efficient Rendering Algorithms & Clustered Shading](http://www.aortiz.me/2018/12/21/CG.html). Ángel Ortiz.
+* [Volume Tiled Forward Shading](https://www.3dgep.com/volume-tiled-forward-shading/). Jeremiah van Oosten.
+
+# 07.20
+
+* Light flickering issue when using deferred shading
+
+* Forward+
+
+![12-07-47](https://user-images.githubusercontent.com/27753696/179887755-120f5b66-c5c3-4e3b-86e5-117a2c9d6522.gif)
+
+* Deferred Tiled
+
+![12-07-56](https://user-images.githubusercontent.com/27753696/179887763-e5bc6848-693c-422e-934b-887b7164d79c.gif)
+
+* Deferred Clustered
+
+![12-08-03](https://user-images.githubusercontent.com/27753696/179887764-65c59d5e-1d5f-4a50-93bc-51a6dd297c25.gif)
+
+# 07.21
+
+## CS based tiled shading
+
+* Implemented CS tiled deferred shading based on DICE's SIGGRAPH 2009 Beyond Programmable Shading course on [Parallel Graphics in Frostbite - Current Future](https://www.ea.com/frostbite/news/parallel-graphics-in-frostbite-current-future)
+* CS is performed per pixel
+    * tiling and light shading is all done in CS
+* Light flickering issue is also resolved in this version
+
+* Deferred Tiled
+
+![11-57-48](https://user-images.githubusercontent.com/27753696/180120819-e42a94af-877a-4792-b6a4-dedd9ee9884c.gif)
+
+* Deferred Clustered
+
+![11-58-44](https://user-images.githubusercontent.com/27753696/180120829-661c262c-eb84-4be7-9d67-f269bd9bad3b.gif)
+
+* Deferred Tiled (DICE)
+
+![11-59-46](https://user-images.githubusercontent.com/27753696/180120834-d2f33fb1-1e9f-4d77-8109-e3a33de45e51.gif)
+
+## HDR issue
+
+* Forward+
+
+![Forward+HDR](https://user-images.githubusercontent.com/27753696/180121428-cb3a0b81-874e-43d1-acbb-fcfbdecfa115.png)
+
+* Deferred Tiled (DICE)
+
+![DeferredDICEHDR](https://user-images.githubusercontent.com/27753696/180121418-c6b2f27e-6ab9-4147-98f5-08511112ff7c.png)
+
+Current G-Buffer uses a simple L-Buffer where we store diffuse, ambient, and AO light into a R8G8B8A8 format. When such light exceeds 1.0f, the format cuts the value, which affects the HDR accumulation.
+
+* Solution: Set L-Buffer's format to R11G11B10 format and move glossiness term to RT 3's alpha channel.
+
+* Forward+
+
+![Forward+HDR01](https://user-images.githubusercontent.com/27753696/180127336-8ec148d8-010f-40bc-9656-f1eb77d5d4d0.png)
+
+* Deferred Tiled (DICE)
+
+![DeferredDICEHDR01](https://user-images.githubusercontent.com/27753696/180127348-258047bc-7dda-4f63-bcd2-6da7e3d20906.png)
+
+# 07.22
+
+## DICE's Compute Shader-based Tiled Shading to Clustered Shading
+
+The original method uses a thread per pixel. However, the clustered shading has to perform depth slicing.
+
+I had two options:
+
+1. Perform a number of z slices threads per pixel
+2. Perform z slicing in a thread per pixel
+
+The first method was very inefficient for the shading was performed per pixel, per slice, which also resulted in incorrect shading results.
+
+The second method required too much group synchronization to calculate the cluster's min/max depth bounds to determine the bounding box.
+
+Clustered shading compute shader thus should only perform light culling and hashing.
+
+## Performance Comparison
+
+* Forward+
+
+![Forward+Performance](https://user-images.githubusercontent.com/27753696/180367971-4d2fe8ad-7ede-41b7-9b99-1dc76b5308b5.gif)
+
+* Deferred Tiled
+
+![DeferredTiledPerformance](https://user-images.githubusercontent.com/27753696/180367979-8ea53b98-6b40-4e2d-84f6-ab7640e13618.gif)
+
+* Deferred Tiled using Compute Shader for shading (DICE version)
+
+![DeferredTiledComputeShaderPerformance](https://user-images.githubusercontent.com/27753696/180367985-d833daad-56bc-42bb-b00c-8adb511e17e8.gif)
+
+New flickering issue spotted in DICE's version
+
+* Deferred Clustered
+
+![DeferredClusteredPerformance](https://user-images.githubusercontent.com/27753696/180367994-e64dbcf2-7ffe-4851-a9ca-d9a2f6e2ef3f.gif)
+
+## Optimization
+
+### Tiled Deferred Shading with 2.5 Light Culling
+
+Based on [Harada12](https://e8040b55-a-62cb3a1a-s-sites.googlegroups.com/site/takahiroharada/storage/2012SA_2.5DCulling.pdf?attachauth=ANoY7crz6LiGa4Pg6UUy3BMrqNfxng8akXQbQQmX6zfKc8so5lMDSGuVO7d6jpoWN5pr1vFTndtY8qGT_4VgMc5_ikexCrof0i9-4cYxoUCrbtswcuGC2w_0ymMqZ3x-WVQ-4XRkD1hMLi1KO3tNpXSf-TnE-o4R1rxKxAFzeK5RS6kXj5yAje2yHKcNQf8ugsHc0ZVZYyyqWNM9WY9rBjcnx37CgAArVwe1pHr9cDHeHe4rFWYXz_w%3D&attredirects=0).
+
+* Without 2.5 Culling
+
+![Without2_5Culling](https://user-images.githubusercontent.com/27753696/180391732-88ee1123-7b32-462b-adb4-937bf91c95cd.gif)
+
+* With 2.5 Culling
+
+![With2_5Culling](https://user-images.githubusercontent.com/27753696/180391873-20aaf429-2cc2-4947-874f-fe972654e3a5.gif)
+
+Slightly better than the original deferred shading.
+
+# 07.25
+
+Studied more advances in Forward+, Clustered Shading etc.
