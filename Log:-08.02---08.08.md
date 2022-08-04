@@ -995,11 +995,12 @@ half4 BaseEncode(half3 vsNormal)
 ```c
 half3 BaseDecode(half2 enc, float4x4 invViewMatrix)
 {
-    half3 wsNormal;
-    wsNormal.xy = enc * 2.0 - 1.0;
-    wsNormal.z = sqrt(1.0 - dot(wsNormal.xy, wsNormal.xy));
-    wsNormal = mul(invViewMatrix, float4(wsNormal, 0.0)).xyz;
-    return wsNormal;
+    half3 n;
+    n.xy = enc.xy * 2.0 - 1.0;
+    n.z = sqrt(1.0 - dot(n.xy, n.xy));
+    n.z = n.z * !((asuint(n.z) & 0x7fffffff) > 0x7f800000) + FLT_MIN * ((asuint(n.z) & 0x7fffffff) > 0x7f800000);    // prevent nan
+    n = normalize(mul(invViewMatrix, float4(n, 0.0))).xyz;
+    return n;
 }
 ```
 
