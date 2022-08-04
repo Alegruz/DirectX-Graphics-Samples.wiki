@@ -1302,7 +1302,11 @@ half3 BaseDecode(half2 enc)
 
 #### Normals
 
+* Forward Clustered Spherical Coordinates Normal Encoding
+
 ![FCSphericalCoordinatesNormal](https://user-images.githubusercontent.com/27753696/182747947-b7e719a4-2463-44fd-beef-c5ba8a6da2f7.gif)
+
+* Deferred Clustered Spherical Coordinates Normal Encoding
 
 ![DCSphericalCoordinatesNormal](https://user-images.githubusercontent.com/27753696/182747949-fd67eaa5-b66e-4620-9847-6105cf951f26.gif)
 
