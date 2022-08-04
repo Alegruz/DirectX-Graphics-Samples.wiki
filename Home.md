@@ -1185,12 +1185,26 @@ half3 BaseDecode(half4 enc)
 }
 ```
 
+#### Result
+
 * Forward Clustered Baseline Normal Encoding
 
-![FCBaseline](https://user-images.githubusercontent.com/27753696/182578275-bc1220fe-93af-408c-b8a5-0bb4b707311b.gif)
+![FCBaseline](https://user-images.githubusercontent.com/27753696/182750296-936227a4-3c96-484d-934a-2bb80874ef87.gif)
 
 * Deferred Clustered Baseline Normal Encoding
-![FCViewSpaceZReconstruction](https://user-images.githubusercontent.com/27753696/182745930-ec9e3b1f-8847-4bb5-bede-6fb86fb4657b.gif)
+
+![DCBaseline](https://user-images.githubusercontent.com/27753696/182750285-528aeedc-15dd-4240-a4d1-148dc25d6728.gif)
+
+#### Normals
+
+* Forward Clustered Baseline Normal Encoding
+
+![FCBaselineNormal](https://user-images.githubusercontent.com/27753696/182750305-2a34e79d-9f5f-4f55-bec4-3c597a7b3054.gif)
+
+* Deferred Clustered Baseline Normal Encoding
+
+![DCBaselineNormal](https://user-images.githubusercontent.com/27753696/182750292-85cb0175-c6ed-48d4-8b43-42652ce5f265.gif)
+
 
 ### View Space Normal X Y, Z Reconstruction
 
@@ -1237,13 +1251,25 @@ half3 BaseDecode(half2 enc, float4x4 invViewMatrix)
 }
 ```
 
+#### Result
+
 * Forward Clustered View Space Normal Z Reconstruction Encoding
 
-![FCViewSpaceZReconstruction](https://user-images.githubusercontent.com/27753696/182746009-cc8ba969-3864-4a0f-8cb0-e82a7d04b3a0.gif)
+![FCViewSpaceZReconstruction](https://user-images.githubusercontent.com/27753696/182748922-3ffded1c-6703-45ad-9e63-a6cb93b7786e.gif)
 
 * Deferred Clustered View Space Normal Z Reconstruction Encoding
 
-![DCViewSpaceZReconstruction](https://user-images.githubusercontent.com/27753696/182745923-0f9698d3-cd44-4117-b63b-4f4f865469c8.gif)
+![DCViewSpaceZReconstruction](https://user-images.githubusercontent.com/27753696/182748906-98709b69-d6fa-4ed2-a857-b7c1593828ec.gif)
+
+#### Normals
+
+* Forward Clustered View Space Normal Z Reconstruction Encoding
+
+![FCViewSpaceZReconstructionNormal](https://user-images.githubusercontent.com/27753696/182748963-56066e98-fe80-4e12-bd99-4b240ff1a3cc.gif)
+
+* Deferred Clustered View Space Normal Z Reconstruction Encoding
+
+![DCViewSpaceZReconstructionNormal](https://user-images.githubusercontent.com/27753696/182748913-fe09de27-5cd0-4730-91ee-1ac7f2ed3447.gif)
 
 ### Spherical Coordinates
 
