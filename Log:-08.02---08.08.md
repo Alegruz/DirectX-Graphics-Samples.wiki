@@ -877,13 +877,25 @@
 </tbody>
 </table>
 
+### Result
+
 * Forward Clustered without Normal Encoding
 
-![FCNoEncoding](https://user-images.githubusercontent.com/27753696/182577524-ea12eac9-99c9-491e-950b-3650eb189b1f.gif)
+![FCNoEncoding](https://user-images.githubusercontent.com/27753696/182764214-27e5badf-ca60-47e8-9c5c-8f4bc7ce33dc.gif)
 
 * Deferred Clustered without Normal Encoding
 
-![DCNoEncoding](https://user-images.githubusercontent.com/27753696/182577533-faa1358f-8ca2-436d-866a-6a3768e1c073.gif)
+![DCNoEncoding](https://user-images.githubusercontent.com/27753696/182764230-ae74a412-5074-4fd5-b22f-873cffdf6fd2.gif)
+
+### Normals
+
+* Forward Clustered without Normal Encoding
+
+![FCNoEncodingNormal](https://user-images.githubusercontent.com/27753696/182764242-761fcfc8-38bf-46f3-af4a-05fc8b1054a8.gif)
+
+* Deferred Clustered without Normal Encoding
+
+![DCNoEncodingNormal](https://user-images.githubusercontent.com/27753696/182764241-ac31366e-b6d1-4388-951d-44427918e799.gif)
 
 ## Baseline Normal Encoding
 
