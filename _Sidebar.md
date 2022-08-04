@@ -1,0 +1,14 @@
+* [Home]()
+* Efficient Rendering Study Notes
+
+# Logs
+
+## July
+
+* [07.12 - 07.18]
+* [07.19 - 07.25]
+* [07.26 - 08.01]
+
+## August
+
+* [08.02 - 08.08]
