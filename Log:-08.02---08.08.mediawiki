@@ -1212,3 +1212,33 @@ half3 BaseDecode(half2 enc, float4x4 invViewMatrix)
 
 In deferred pipeline's lighting phase, the pixel shader retrives the depth value from the depth buffer, and reconstruct the world position from clip-space coordinates.
 
+```c
+cbuffer ConstantBuffer : register(b??)
+{
+    float4x4 InvViewProj
+    uint2 ViewportSize;
+};
+
+Texture2D<float> texDepth : register(t??);
+
+struct VSOutput
+{
+    sample float4 projPos : SV_Position;
+    sample float3 worldPos : WorldPos;
+    sample float2 uv : TexCoord0;
+};
+
+[RootSignature(Renderer_RootSig)]
+float3 main(VSOutput vsOutput) : SV_Target
+{
+    ...
+    uint2 pixelPos = uint2(vsOutput.projPos.xy);
+    ...
+    float depth = texDepth[pixelPos];
+    float4 clipSpacePosition = float4((vsOutput.projPos.x / ViewportSize.x) * 2.0 - 1.0, (vsOutput.projPos.y / ViewportSize.y) * 2.0 - 1.0, depth, 1.0);
+    clipSpacePosition.y *= -1.0;
+    float4 worldPos = mul(InvViewProj, clipSpacePosition);
+    worldPos /= worldPos.w;
+    ...
+}
+```
