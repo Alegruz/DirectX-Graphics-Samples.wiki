@@ -942,22 +942,21 @@ half3 BaseDecode(half4 enc)
 
 * Forward Clustered Baseline Normal Encoding
 
-![FCBaseline](https://user-images.githubusercontent.com/27753696/182750296-936227a4-3c96-484d-934a-2bb80874ef87.gif)
+![FCBaseline](https://user-images.githubusercontent.com/27753696/182770114-836434ca-c06e-40ac-a255-fec98488ef92.gif)
 
 * Deferred Clustered Baseline Normal Encoding
 
-![DCBaseline](https://user-images.githubusercontent.com/27753696/182750285-528aeedc-15dd-4240-a4d1-148dc25d6728.gif)
+![DCBaseline](https://user-images.githubusercontent.com/27753696/182770108-f95cf35b-bd68-4679-83a0-3dfb5c3c77b5.gif)
 
 ### Normals
 
 * Forward Clustered Baseline Normal Encoding
 
-![FCBaselineNormal](https://user-images.githubusercontent.com/27753696/182750305-2a34e79d-9f5f-4f55-bec4-3c597a7b3054.gif)
+![FCBaselineNormal](https://user-images.githubusercontent.com/27753696/182770137-91677f66-fa34-4379-bb10-27626d9e0bfa.gif)
 
 * Deferred Clustered Baseline Normal Encoding
 
-![DCBaselineNormal](https://user-images.githubusercontent.com/27753696/182750292-85cb0175-c6ed-48d4-8b43-42652ce5f265.gif)
-
+![DCBaselineNormal](https://user-images.githubusercontent.com/27753696/182770140-8277ff6a-47f7-4973-8899-a9ae5a3e027b.gif)
 
 ## View Space Normal X Y, Z Reconstruction
 
