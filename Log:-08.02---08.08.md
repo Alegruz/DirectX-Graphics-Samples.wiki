@@ -1244,3 +1244,140 @@ float3 main(VSOutput vsOutput) : SV_Target
     ...
 }
 ```
+
+# 08.05
+
+## Performance Comparison (Killzone-based GBuffer vs Thin GBuffer)
+
+GBuffer Layout:
+
+* Killzone-based GBuffer:
+
+<table>
+<thead>
+<tr>
+<td>MRTs</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">R</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">G</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">B</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:black">A</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT 0</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">Light Accumulation.R R11F</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">Light Accumulation.G G11F</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">Light Accumulation.B B10F</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white"></td>
+</tr>
+<tr>
+<td>RT 1</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">Normal.X R16F</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">Normal.Y G16F</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">Normal.Z B16F</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white">A16F</td>
+</tr>
+<tr>
+<td>RT 2</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">World Pos.X or Specular Albedo.R R8U</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">World Pos.Y or Specular Albedo.G G8U</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">World Pos.Z or Specular Albedo.B B8U</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white">Specular Mask A8U</td>
+</tr>
+<tr>
+<td>RT 3</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">Diffuse Albedo.R R8U</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">Diffuse Albedo.G G8U</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">Diffuse Albedo.B B8U</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white">Glossiness A8U</td>
+</tr>
+</tbody>
+</table>
+
+Total **160 bits**, 20 bytes. 41,472,000 bytes(41.472 MB) needed per back buffer in swap chain for a single FHD resolution(1920 &times; 1080) buffer.
+
+* Thin GBuffer:
+
+<table>
+<thead>
+<tr>
+<td>MRTs</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">R</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">G</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">B</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:black">A</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT 0</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">Light Accumulation.R R11F</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">Light Accumulation.G G11F</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">Light Accumulation.B B10F</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white"></td>
+</tr>
+<tr>
+<td>RT 1</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">Octahedral Encoded Normal.X R8U</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">Octahedral Encoded Normal.Y G8U</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">Octahedral Encoded Normal.Z B8U</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white">Glossiness A8U</td>
+</tr>
+<tr>
+<td>RT 2</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">Diffuse Albedo.R R8U</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">Diffuse Albedo.G G8U</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">Diffuse Albedo.B B8U</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white">Specular Mask A8U</td>
+</tr>
+</tbody>
+</table>
+
+Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer in swap chain for a single FHD resolution(1920 &times 1080) buffer.
+
+### Frame Duration
+
+* All Pipelines
+
+![ThinGBufferFrameDurationAll](https://user-images.githubusercontent.com/27753696/183037699-ea824116-7084-4fa7-9a16-900f96dc11bc.png)
+
+* Tiled Pipelines
+
+![ThinGBufferFrameDurationTiled](https://user-images.githubusercontent.com/27753696/183037704-99a7615b-abf0-40a4-8fa6-aa14ce71f8cd.png)
+
+* Clustered vs Tiled Pipelines
+
+![ThinGBufferFrameDurationClustered](https://user-images.githubusercontent.com/27753696/183037701-98569465-0760-4fee-b39d-08ad89ab0332.png)
+
+### Render Color Duration
+
+* All Pipelines
+
+![ThinGBufferRenderColorDurationAll](https://user-images.githubusercontent.com/27753696/183037897-039d0dcb-6126-4352-b410-8455930c57a6.png)
+
+* Tiled Pipelines
+
+![ThinGBufferRenderColorDurationTiled](https://user-images.githubusercontent.com/27753696/183037901-d808ec5c-6cf4-4045-8ef0-24a380f73401.png)
+
+* Clustered vs Tiled Pipelines
+
+![ThinGBufferRenderColorDurationClustered](https://user-images.githubusercontent.com/27753696/183037898-7e930091-47b4-4eac-a72c-7e873efa4fc5.png)
+
+### Geometry Phase Duration
+
+![ThinGBufferGeometryPhaseDurationAll](https://user-images.githubusercontent.com/27753696/183037981-6161b0fb-ab00-4c04-9733-de868c42c60d.png)
+
+### Lighting Phase Duration
+
+* All Pipelines
+
+![ThinGBufferLightPhaseDurationAll](https://user-images.githubusercontent.com/27753696/183037875-75e934f9-9a2c-4748-9170-7676d479360b.png)
+
+* Tiled Pipelines
+
+![ThinGBufferLightPhaseDurationTiled](https://user-images.githubusercontent.com/27753696/183037888-b58191f0-8338-4be1-929b-20507aa9c709.png)
+
+* Clustered vs Tiled Pipelines
+
+![ThinGBufferLightPhaseDurationClustered](https://user-images.githubusercontent.com/27753696/183037885-573ce07a-ead2-45de-940b-1733ba9007aa.png)
