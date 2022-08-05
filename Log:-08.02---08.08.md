@@ -1334,7 +1334,7 @@ Total **160 bits**, 20 bytes. 41,472,000 bytes(41.472 MB) needed per back buffer
 </tbody>
 </table>
 
-Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer in swap chain for a single FHD resolution(1920 &times 1080) buffer.
+Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer in swap chain for a single FHD resolution(1920 &times; 1080) buffer.
 
 ### Frame Duration
 
