@@ -1381,3 +1381,22 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
 * Clustered vs Tiled Pipelines
 
 ![ThinGBufferLightPhaseDurationClustered](https://user-images.githubusercontent.com/27753696/183037885-573ce07a-ead2-45de-940b-1733ba9007aa.png)
+
+## Normal Compression Performance Comparison
+
+### Frame Duration
+
+![NormalCompressionFrameDurationNoDefault](https://user-images.githubusercontent.com/27753696/183320097-9e375242-13c9-471e-8101-f25ff7eb10f9.png)
+
+### Render Color Duration
+
+![NormalCompressionRenderColorDurationNoDefault](https://user-images.githubusercontent.com/27753696/183320116-49279c92-7a36-400b-81fc-bd9f27950363.png)
+
+### Geometry Phase Duration
+
+![NormalCompressionGeometryPhaseDurationNoDefault](https://user-images.githubusercontent.com/27753696/183320100-8e1c6a60-d4cd-4744-a07c-479a24f74943.png)
+
+### Lighting Phase Duration
+
+![NormalCompressionLightingPhaseDurationNoDefault](https://user-images.githubusercontent.com/27753696/183320110-e19e220b-620d-49d7-809a-623f31474a91.png)
+
