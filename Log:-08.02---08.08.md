@@ -1400,3 +1400,11 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
 
 ![NormalCompressionLightingPhaseDurationNoDefault](https://user-images.githubusercontent.com/27753696/183320110-e19e220b-620d-49d7-809a-623f31474a91.png)
 
+# 08.08
+
+* Fixed normal encoding / decoding resulting in nan normals
+* Fixing:
+    * Wrong timestamp query when recording geometry pass
+    * Parallel reduction for Z bounds detection
+* Implementing:
+    * Conservative Rasterization based Clustered Shading
