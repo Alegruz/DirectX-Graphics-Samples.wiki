@@ -14,11 +14,59 @@
 
 ![DeferredSceneRenderDurations](https://user-images.githubusercontent.com/27753696/183858161-a35a690e-ca15-4b40-b56f-f36a452a3abc.png)
 
+|Pipeline            |Average Duration (ms)|
+|--------------------|---------------------|
+|Default             |9.594849             |
+|Tiled               |4.416379             |
+|Tiled 2.5D          |4.430957             |
+|Tiled 2.5D AABB     |2.029654             |
+|Tiled DICE          |2.712821             |
+|Tiled DICE 2.5D     |2.715503             |
+|**Tiled DICE 2.5D AABB**|**2.004537**             |
+|Tiled INTEL         |2.700814             |
+|Clustered           |3.026203             |
+
 ![DeferredOpaqueDurations](https://user-images.githubusercontent.com/27753696/183859865-196181f9-ff08-4516-8e8d-4db8e60d58e9.png)
+
+|Pipeline            |Average Duration (ms)|
+|--------------------|---------------------|
+|Default             |8.546436             |
+|Tiled               |3.338022             |
+|Tiled 2.5D          |3.348902             |
+|**Tiled 2.5D AABB**     |**1.088102**             |
+|Tiled DICE          |1.761338             |
+|Tiled DICE 2.5D     |1.769428             |
+|Tiled DICE 2.5D AABB|1.229065             |
+|Tiled INTEL         |1.725123             |
+|Clustered           |1.510212             |
 
 ![DeferredGeometryPhaseDurations](https://user-images.githubusercontent.com/27753696/183859592-670cec09-919f-4625-9d89-ed182bc5b59f.png)
 
+|Pipeline            |Average Duration (ms)|
+|--------------------|---------------------|
+|Default             |0.148422             |
+|Tiled               |0.147975             |
+|Tiled 2.5D          |0.148059             |
+|Tiled 2.5D AABB     |0.148236             |
+|Tiled DICE          |0.147960             |
+|Tiled DICE 2.5D     |0.147798             |
+|Tiled DICE 2.5D AABB|0.148064             |
+|Tiled INTEL         |0.147741             |
+|Clustered           |0.354540             |
+
 ![DeferredLightingPhaseDurations](https://user-images.githubusercontent.com/27753696/183859630-03685cd4-dd76-4e19-8778-ced40fafdc86.png)
+
+|Pipeline            |Average Duration (ms)|
+|--------------------|---------------------|
+|Default             |8.397997             |
+|Tiled               |3.190026             |
+|Tiled 2.5D          |3.200823             |
+|**Tiled 2.5D AABB**     |**0.939844**             |
+|Tiled DICE          |1.613355             |
+|Tiled DICE 2.5D     |1.621610             |
+|Tiled DICE 2.5D AABB|1.080978             |
+|Tiled INTEL         |1.577360             |
+|Clustered           |1.155649             |
 
 * Optimized & Clustered Pipelines (without the first few frames for the scene render graph)
 
@@ -56,11 +104,59 @@
 
 ![ThinGBufferSceneRenderDurations](https://user-images.githubusercontent.com/27753696/183866453-376c20a8-bac3-430e-b735-f68100ca6cba.png)
 
+|Pipeline            |Average Duration (ms)|
+|--------------------|---------------------|
+|Default             |9.508002             |
+|Tiled               |4.498955             |
+|Tiled 2.5D          |4.406810             |
+|**Tiled 2.5D AABB**     |**1.916323**             |
+|Tiled DICE          |2.699808             |
+|Tiled DICE 2.5D     |2.771750             |
+|Tiled DICE 2.5D AABB|1.921777             |
+|Tiled INTEL         |2.683750             |
+|Clustered           |2.967890             |
+
 ![ThinGBufferOpaqueDurations](https://user-images.githubusercontent.com/27753696/183866436-276da056-fd49-44aa-95bb-a85ce51228e9.png)
+
+|Pipeline            |Average Duration (ms)|
+|--------------------|---------------------|
+|Default             |8.467719             |
+|Tiled               |3.372193             |
+|Tiled 2.5D          |3.331978             |
+|**Tiled 2.5D AABB**     |**0.969980**             |
+|Tiled DICE          |1.751488             |
+|Tiled DICE 2.5D     |1.825765             |
+|Tiled DICE 2.5D AABB|1.147280             |
+|Tiled INTEL         |1.718567             |
+|Clustered           |1.408172             |
 
 ![ThinGBufferGeometryPhaseDurations](https://user-images.githubusercontent.com/27753696/183866503-0c280024-7c35-4286-8392-8be31408357e.png)
 
+|Pipeline            |Average Duration (ms)|
+|--------------------|---------------------|
+|Default             |0.135735             |
+|Tiled               |0.135767             |
+|Tiled 2.5D          |0.135703             |
+|Tiled 2.5D AABB     |0.135569             |
+|Tiled DICE          |0.135496             |
+|Tiled DICE 2.5D     |0.135438             |
+|Tiled DICE 2.5D AABB|0.135579             |
+|Tiled INTEL         |0.134906             |
+|Clustered           |0.276138             |
+
 ![ThinGBufferLightingPhaseDurations](https://user-images.githubusercontent.com/27753696/183866478-867e3481-e0f7-4085-bb32-6a3b1a2e1730.png)
+
+|Pipeline            |Average Duration (ms)|
+|--------------------|---------------------|
+|Default             |8.331956             |
+|Tiled               |3.236405             |
+|Tiled 2.5D          |3.196253             |
+|**Tiled 2.5D AABB**     |**0.834388**             |
+|Tiled DICE          |1.615967             |
+|Tiled DICE 2.5D     |1.690304             |
+|Tiled DICE 2.5D AABB|1.011678             |
+|Tiled INTEL         |1.583640             |
+|Clustered           |1.132012             |
 
 * Optimized & Clustered Pipelines (without the first few frames for the scene render graph)
 
