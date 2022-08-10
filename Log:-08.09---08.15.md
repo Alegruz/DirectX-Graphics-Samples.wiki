@@ -202,4 +202,22 @@
 
 ![LightingPhaseTiledDurations](https://user-images.githubusercontent.com/27753696/183870219-4cceb5bf-aa3d-4bc3-a157-7c2b8d863440.png)
 
+### Results
 
+Advantages of Tiled Shading:
+Disadvantages of Tiled Shading:
+1. View dependence
+    * Depth discontinuities
+2. (DICE / INTEL) UAV writing might be slower than standard PS
+3. Less accurate culling with tile granularity
+4. Frustum-primitive tests are either too coarse or too slow
+
+Advantages of Clustered Shading:
+1. Performance
+    * Typically same or better than Tiled Deferred
+    * Better worst-case performance
+Disadvantages of Clustered Shading:
+
+Advantages of Thin GBuffer:
+1. Less bandwidth / memory than vanilla
+Disadvantages of Thin GBuffer:
