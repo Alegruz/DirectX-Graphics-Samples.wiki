@@ -14,11 +14,21 @@
 
 ![DeferredSceneRenderDurations](https://user-images.githubusercontent.com/27753696/183858161-a35a690e-ca15-4b40-b56f-f36a452a3abc.png)
 
+![DeferredOpaqueDurations](https://user-images.githubusercontent.com/27753696/183859656-36e972dd-23a0-4e97-855a-1a638b11f1d0.png)
+
+![DeferredGeometryPhaseDurations](https://user-images.githubusercontent.com/27753696/183859592-670cec09-919f-4625-9d89-ed182bc5b59f.png)
+
+![DeferredLightingPhaseDurations](https://user-images.githubusercontent.com/27753696/183859630-03685cd4-dd76-4e19-8778-ced40fafdc86.png)
 
 * Optimized & Clustered Pipelines (without the first few frames)
 
 ![DeferredSceneRenderOptimizedDurations](https://user-images.githubusercontent.com/27753696/183858174-ed89714a-808f-4a16-8139-19b0b3bd6ebe.png)
 
+![DeferredOpaqueOptimizedDurations](https://user-images.githubusercontent.com/27753696/183859686-90b789d7-09ef-4576-a834-0df43f86e602.png)
+
+![DeferredGeometryPhaseOptimizedDurations](https://user-images.githubusercontent.com/27753696/183859614-cca5670d-7aef-48bb-8349-56635b43877b.png)
+
+![DeferredLightingPhaseOptimizedDurations](https://user-images.githubusercontent.com/27753696/183859640-d996a519-e356-4390-9f16-d852d06823c2.png)
 
 #### The Rest
 
