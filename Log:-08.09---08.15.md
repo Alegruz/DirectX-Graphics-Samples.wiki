@@ -8,7 +8,19 @@
 
 ## Profiling
 
-![DeferredDurations](https://user-images.githubusercontent.com/27753696/183839414-142291f6-de13-4fa5-b808-4c92a6ff7b54.png)
+### Deferred Pipelines
+
+* All Deferred Pipelines
+
+![DeferredDurations](https://user-images.githubusercontent.com/27753696/183844610-fce275c7-2f20-469e-a250-b755a3301aac.png)
+
+* Optimized & Clustered Pipelines (without the first few frames)
+
+![DeferredOptimizedDurations](https://user-images.githubusercontent.com/27753696/183844686-277fd67f-623a-4a59-8ec9-5233f99baabc.png)
+
+#### The Rest
+
+![DeferredDefaultDurations](https://user-images.githubusercontent.com/27753696/183844550-7afeb85c-0a9c-4522-889f-2c685da945ea.png)
 
 ![DeferredT‎iledDurations](https://user-images.githubusercontent.com/27753696/183843235-16d0772b-2216-487e-ad1b-5250cb110199.png)
 
