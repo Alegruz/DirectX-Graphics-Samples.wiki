@@ -16,11 +16,15 @@
 
 ![DeferredOpaqueDurations](https://user-images.githubusercontent.com/27753696/183846041-5de6036a-149b-4931-8e91-80aa3904cb3c.png)
 
+![DeferredLightingPhaseDurations](https://user-images.githubusercontent.com/27753696/183847089-617db267-cc50-4926-89b7-ab23ea665fb5.png)
+
 * Optimized & Clustered Pipelines (without the first few frames)
 
 ![DeferredOptimizedDurations](https://user-images.githubusercontent.com/27753696/183844686-277fd67f-623a-4a59-8ec9-5233f99baabc.png)
 
 ![DeferredOpaqueOptimizedDurations](https://user-images.githubusercontent.com/27753696/183846038-25fb4b90-5078-4547-b073-6317eedfa612.png)
+
+![DeferredLightingPhaseOptimizedDurations](https://user-images.githubusercontent.com/27753696/183847108-3032544e-3005-4ca1-b24f-6694a9d7a831.png)
 
 #### The Rest
 
