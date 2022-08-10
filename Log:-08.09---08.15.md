@@ -50,7 +50,7 @@
 
 ![DeferredClusteredDurations](https://user-images.githubusercontent.com/27753696/183858101-340715ca-6acf-48c6-a8bc-61ee2aafe306.png)
 
-## Thin GBuffer Pipelines
+### Thin GBuffer Pipelines
 
 * All Thin GBuffer Pipelines (without the first few frames for the scene render graph)
 
@@ -91,4 +91,19 @@
 ![ThinGBufferTiledIntelDurations](https://user-images.githubusercontent.com/27753696/183866895-6fca3f0b-cc0d-452c-bdf2-07590e3f3219.png)
 
 ![ThinGBufferClusteredDurations](https://user-images.githubusercontent.com/27753696/183866573-d56e0aad-4574-41e4-aeef-0e08bd79b0ad.png)
+
+### Killzone Buffer vs Thin GBuffer Comparison
+
+![OpaqueDurations](https://user-images.githubusercontent.com/27753696/183870183-96cd9506-8619-49fc-80d6-c646ee4f1561.png)
+
+![OpaqueTiledDurations](https://user-images.githubusercontent.com/27753696/183870194-f331f4c9-f269-4ff8-9756-a8696bc73964.png)
+
+![GeometryPhaseDurations](https://user-images.githubusercontent.com/27753696/183870272-f5b24982-6f24-4067-abd7-1f459413dde4.png)
+
+![GeometryPhaseTiledDurations](https://user-images.githubusercontent.com/27753696/183870283-085042d3-1ae5-49c5-a739-479d7050a1d9.png)
+
+![LightingPhaseDurations](https://user-images.githubusercontent.com/27753696/183870253-f2f7d296-aa7e-4ecb-b3e5-6503f44ea632.png)
+
+![LightingPhaseTiledDurations](https://user-images.githubusercontent.com/27753696/183870219-4cceb5bf-aa3d-4bc3-a157-7c2b8d863440.png)
+
 
