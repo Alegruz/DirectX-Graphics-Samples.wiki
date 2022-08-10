@@ -10,7 +10,7 @@
 
 ### Deferred Pipelines
 
-* All Deferred Pipelines
+* All Deferred Pipelines (without the first few frames)
 
 ![DeferredSceneRenderDurations](https://user-images.githubusercontent.com/27753696/183858161-a35a690e-ca15-4b40-b56f-f36a452a3abc.png)
 
