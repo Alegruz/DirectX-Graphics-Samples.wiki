@@ -12,4 +12,4 @@
 ## August
 
 * [08.02 - 08.08](https://github.com/Alegruz/DirectX-Graphics-Samples/wiki/Log:-08.02---08.08)
-* [08.09 - 08.15](https://github.com/Alegruz/DirectX-Graphics-Samples/wiki/Log:-08.02---08.15)
+* [08.09 - 08.15](https://github.com/Alegruz/DirectX-Graphics-Samples/wiki/Log:-08.09---08.15)
