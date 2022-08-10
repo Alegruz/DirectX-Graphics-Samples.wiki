@@ -14,7 +14,7 @@
 
 ![DeferredSceneRenderDurations](https://user-images.githubusercontent.com/27753696/183858161-a35a690e-ca15-4b40-b56f-f36a452a3abc.png)
 
-![DeferredOpaqueDurations](https://user-images.githubusercontent.com/27753696/183859656-36e972dd-23a0-4e97-855a-1a638b11f1d0.png)
+![DeferredOpaqueDurations](https://user-images.githubusercontent.com/27753696/183859865-196181f9-ff08-4516-8e8d-4db8e60d58e9.png)
 
 ![DeferredGeometryPhaseDurations](https://user-images.githubusercontent.com/27753696/183859592-670cec09-919f-4625-9d89-ed182bc5b59f.png)
 
