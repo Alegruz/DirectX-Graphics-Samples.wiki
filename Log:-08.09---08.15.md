@@ -297,6 +297,76 @@ The result from my test:
 
 #### 2. Forward Rendering requires least memory necessary
 
+<table>
+    <thead>
+        <tr>
+            <th rowspan="3">Pipeline</th>
+            <th colspan="6">Opaque Render</th>
+        </tr>
+        <tr>
+            <th colspan="3">DRAM Read/Write Utilization</th>
+            <th>DRAM Activity</th>
+            <th>L1 Cache</th>
+            <th>L2 Cache</th>
+        </tr>
+        <tr>
+            <th>Percentage utilization of DRAM reads</th>
+            <th>Percentage utilization of DRAM writes</th>
+            <th>Total DRAM Read/Write Utilization</th>
+            <th>Percentage of memory cycles that a read or write request to DRAM was active</th>
+            <th>Read/write utilization</th>
+            <th>Read/write utilization</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Forward</td>
+            <td>0.333333</td>
+            <td>0</td>
+            <td>0.333333</td>
+            <td>1</td>
+            <td>94.333333</td>
+            <td>4</td>
+        </tr>
+        <tr>
+            <td>Forward+</td>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+            <td>2</td>
+            <td>94</td>
+            <td>4</td>
+        </tr>
+        <tr>
+            <td>Forward+ 2.5D Culling</td>
+            <td>1</td>
+            <td>0.333333</td>
+            <td>1.333333</td>
+            <td>2</td>
+            <td>93</td>
+            <td>4</td>
+        </tr>
+        <tr>
+            <td>Forward+ 2.5D, AABB-based Culling</td>
+            <td>3</td>
+            <td>2</td>
+            <td>5</td>
+            <td>5</td>
+            <td>89.666667</td>
+            <td>7</td>
+        </tr>
+        <tr>
+            <td>Forward Clustered</td>
+            <td>2</td>
+            <td>1</td>
+            <td>3</td>
+            <td>4</td>
+            <td>91</td>
+            <td>6</td>
+        </tr>
+    </tbody>
+</table>
+
 #### 3. Memory footprint of all inputs
 
 #### 4. Forward+ requires less memory traffic than compute-based deferred lighting
@@ -306,6 +376,11 @@ The result from my test:
 #### 1. Lighting costs are independent of scene complexity
 
 #### 2. Fewer draw calls
+
+|Pipeline|Opaque Draw Calls|
+|--------|-----------------|
+|Forward |29               |
+|Forward+|29               |
 
 #### 3. Bandwidth issue
 
