@@ -202,7 +202,66 @@
 
 ![LightingPhaseTiledDurations](https://user-images.githubusercontent.com/27753696/183870219-4cceb5bf-aa3d-4bc3-a157-7c2b8d863440.png)
 
+# 08.11
+
+## Forward Pipelines
+
+* All Forward Pipelines (without the first few frames for the scene render graph)
+
+![ForwardSceneRenderDurations](https://user-images.githubusercontent.com/27753696/184051721-0da55e6b-1037-4c0f-b79b-4095a79f3804.png)
+
+|Pipeline            |Average Duration (ms)|
+|--------------------|---------------------|
+|Default             |9.594849             |
+|Tiled               |4.416379             |
+|Tiled 2.5D          |4.430957             |
+|Tiled 2.5D AABB     |2.029654             |
+|Clustered           |3.026203             |
+
+![ForwardOpaqueDurations](https://user-images.githubusercontent.com/27753696/184051760-f6e412be-4202-46a0-8775-6882ab2b6f09.png)
+
+|Pipeline            |Average Duration (ms)|
+|--------------------|---------------------|
+|Default             |8.546436             |
+|Tiled               |3.338022             |
+|Tiled 2.5D          |3.348902             |
+|**Tiled 2.5D AABB**     |**1.088102**             |
+|Clustered           |1.510212             |
+
+![ForwardLightAssignmentDurations](https://user-images.githubusercontent.com/27753696/184051771-96391956-c14f-47ca-a31d-785a7a96dbb0.png)
+
+|Pipeline            |Average Duration (ms)|
+|--------------------|---------------------|
+|Default             |8.397997             |
+|Tiled               |3.190026             |
+|Tiled 2.5D          |3.200823             |
+|**Tiled 2.5D AABB**     |**0.939844**             |
+|Clustered           |1.155649             |
+
+* Optimized & Clustered Pipelines (without the first few frames for the scene render graph)
+
+![ForwardSceneRenderOptimizedDurations](https://user-images.githubusercontent.com/27753696/184051787-1cfd13a5-4213-4eba-808e-5c9a133af046.png)
+
+![ForwardOpaqueOptimizedDurations](https://user-images.githubusercontent.com/27753696/184051791-986b0ca0-afb3-45b4-be31-5e85bc5e16aa.png)
+
+#### The Rest
+
+![ForwardDefaultDurations](https://user-images.githubusercontent.com/27753696/184051798-d75590d8-ec8d-43a0-8809-332de89e2ee1.png)
+
+![Forward+Durations](https://user-images.githubusercontent.com/27753696/184051811-965c861e-0228-4708-bd4b-869fb5259e88.png)
+
+![Forward+2_5dDurations](https://user-images.githubusercontent.com/27753696/184051815-0808256f-cebe-4b59-9443-53cb8254de2b.png)
+
+![Forward+2_5dAabbDurations](https://user-images.githubusercontent.com/27753696/184051823-ffee4417-619c-41c5-8326-959932b92afb.png)
+
+![ForwardClusteredDurations](https://user-images.githubusercontent.com/27753696/184051828-b8fe176c-54ea-4aba-9075-0a68a122710d.png)
+
 ### Results
+
+#### 1. Forward Rendering's baseline case is fastest
+
+#### 
+
 
 Advantages of Tiled Shading:
 Disadvantages of Tiled Shading:
