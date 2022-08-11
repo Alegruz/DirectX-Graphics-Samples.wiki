@@ -295,7 +295,10 @@ The result from my test:
 
 **Thin G-Buffer Deferred Rendering's baseline case is the fastest**
 
-#### 2. Forward Rendering requires least memory necessary
+#### 2. Forward Rendering requires the least memory necessary
+
+* Least memory necessary (least bandwidth, at least in theory). <sup>[Pesce14](#Pesce14)</sup>
+* Low storage overhead<sup>[Olsson15](#Olsson15)</sup>
 
 |Pipelines         |Additional Memory|
 |------------------|-----------------|
@@ -524,3 +527,4 @@ The result from my test:
 # Reference
 
 <a id="Pesce14" href="http://c0de517e.blogspot.com/2014/09/notes-on-real-time-renderers.html">Notes on Real-Time Renderers</a>. [Angelo Pesce](http://c0de517e.blogspot.com/), [Activision](https://www.activision.com/) / [Roblox](https://www.roblox.com/). [C0DE517E Blog](http://c0de517e.blogspot.com/).<br>
+<a id="Olsson15" href="https://efficientshading.com/wp-content/uploads/s2015_introduction.pdf">Introduction to Real-Time Shading with Many Lights</a>. [Ola Olsson](https://efficientshading.com/), [Chalmers University of Technology](https://www.chalmers.se/en/Pages/default.aspx) / [Epic Games](https://www.epicgames.com/site/en-US/home). [SIGGRAPH 2015: Real-Time Many-Light Management and Shadows with Clustered Shading Course](http://s2015.siggraph.org/attendees/courses/sessions/real-time-many-light-management-and-shadows-clustered-shading.html).<br>
