@@ -346,12 +346,14 @@ The result from my test:
 * It still needs a lot of memory to store the geometric buffer, it produces a noticeable impact on fill rate<sup>[Placeres06](#Placeres06)</sup>
 * Memory bandwidth (reading four render targets for each light)<sup>[EngelSiggraph09](#EngelSiggraph09)</sup>
 * Higher memory and bandwidth requirements<sup>[Kaplanyan10](#Kaplanyan10)</sup>
+* Reading lighting inputs from G-buffer &larr; overhead<sup>[Lauritzen10](#Lauritzen10)</sup>
 * Requires more memory<sup>[Thibieroz11](#Thibieroz11)</sup>
 * The cost of increased memory requirements (the Gbuffer is much larger than a color buffer) and much higher memory bandwidth usage.<sup>[OlssonBilleterAssarsson13](#OlssonBilleterAssarsson13)</sup>
 * G-Buffer bandwidth consumption<sup>[StewartThomas13](#StewartThomas13)</sup>
 * Uses more memory and bandwidth. Might be slower due to more memory communication needed, especially in areas with simple lighting.<sup>[Pesce14](#Pesce14)</sup>
 * Large frame buffer<sup>[Olsson15](#Olsson15)</sup>
 * High memory bandwidth usage<sup>[Olsson15](#Olsson15)</sup>
+* Lighting is likely to become bandwidth limited<sup>[Zhdan16](#Zhdan16)</sup>
 * Very high bandwidth on desktop due to fill-rate/bandwidth<sup>[Arntzen20](#Arntzen20)</sup>
 
 <table>
@@ -514,39 +516,55 @@ The result from my test:
     </tbody>
 </table>
 
-#### 4. High fill-rate
+#### 4. Accessing lighting-related textures might be less cache-coherent
 
-* Reading lighting inputs from G-Buffer is an overhead
-
-#### 5. Accessing lighting related textures might be less cache-coherent
+* Accessing lighting related textures (gobos, cubemaps) might be less cache-coherent.<sup>[Pesce14](#Pesce14)</sup>
 
 ### Thin G-Buffer
 
-#### 1. Less bandwidth / memory than Deferred
+#### 1. Less bandwidth/memory than Deferred
+
+* Deferred Rendering for less BW/Memory than vanilla<sup>[SousaWenzelRaine13](#SousaWenzelRaine13)</sup>
 
 ### Tiled Shading
 
 #### 1. Fastest
 
+* Fastest and most flexible<sup>[Lauritzen10](#Lauritzen10)</sup>
+* High performance<sup>[Olsson15](#Olsson15)</sup>
+
 #### 2. Low bandwidth
 
-#### 3. High performance
+* Constant & absolute minimal bandwidth<sup>[Andersson09](#Andersson09)</sup>
+* Low bandwidth<sup>[Olsson15](#Olsson15)</sup>
 
-#### 4. Constant & minimal bandwidth
+#### 3. Depth discontinuities
 
-#### 5. Depth discontinuities
+* Depth discontinuities<sup>[Olsson15](#Olsson15)</sup>
+* Suffers from depth discontinuities<sup>[Drobot17](#Drobot17)</sup>
 
-#### 6. Culling overhead for small light sources
+#### 4. Culling overhead for small light sources
 
-#### 7. UAV writing might be slower than standard PS
+* Culling overhead for small light sources<sup>[Andersson09](#Andersson09)</sup>
 
-#### 8. Frustum-primitive tests are either too coarse or too slow
+#### 5. UAV writing might be slower than standard PS
+
+* UAV writing might be slower than standard PS<sup>[Andersson09](#Andersson09)</sup>
+
+#### 6. Frustum-primitive tests are either too coarse or too slow
+
+* Frustum primitive culling not accurate, creates false positives<sup>[Schulz14](#Schulz14)</sup>
+* Frustum-primitive tests are either too coarse or too slow<sup>[Zhdan16](#Zhdan16)</sup>
 
 ### Clustered Shading
 
 #### 1. Performance is typically the same or better than Tiled
 
+* Performance: Typically same or better than Tiled Deferred<sup>[Persson15](#Persson15)</sup>
+
 #### 2. No depth discontinuities
+
+* Performance: Depth continuities? "It just works"<sup>[Persson15](#Persson15)</sup>
 
 # Reference
 
@@ -555,11 +573,18 @@ The result from my test:
 <a id="Placeres06" href="https://gitea.yiem.net/QianMo/Real-Time-Rendering-4th-Bibliography-Collection/raw/branch/main/Chapter%201-24/[1420]%20[ShaderX5%202006]%20Overcoming%20Deferred%20Shading%20Drawbacks.pdf">Overcoming Deferred Shading Drawbacks</a>. [Frank Puig Placeres](https://www.linkedin.com/in/frank-puig-placeres-454b1633/), [University of Informatic Sciences](https://www.uci.cu/en) / [Amazon](https://www.amazon.com/). [ShaderX5](http://www.shaderx5.com/).<br>
 <a id="Koonce07" href="https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-19-deferred-shading-tabula-rasa">Deferred Shading in Tabula Rasa</a>. [Rusty Koonce](https://www.linkedin.com/in/rusty-koonce-9654819/), [NCSoft Corporation](https://kr.ncsoft.com/en/index.do) / [Facebook](https://about.facebook.com/). [GPU Gems 3](https://developer.nvidia.com/gpugems/gpugems3/foreword).<br>
 <a id="FilionMcNaughton08" href="https://developer.amd.com/wordpress/media/2013/01/Chapter05-Filion-StarCraftII.pdf">StarCraft II: Effects & Techniques</a>. [Dominic Filion](https://www.linkedin.com/in/%E2%80%8Edominic-filion-guay-258202/), [Blizzard Entertainment](https://www.blizzard.com/en-us/) / [Snap Inc.](https://www.snap.com/en-US). [Rob McNaughton](https://www.linkedin.com/in/rob-mcnaughton-4872453/), [Blizzard Entertainment](https://www.blizzard.com/en-us/). [SIGGRAPH 2008: Advances in Real-Time Rendering in 3D Graphics and Games Course](https://advances.realtimerendering.com/).<br>
+<a id="Andersson09" href="https://www.ea.com/frostbite/news/parallel-graphics-in-frostbite-current-future">Parallel Graphics in Frostbite - Current Future</a>. [Johan Andersson](https://www.linkedin.com/in/repii/), [DICE](https://www.dice.se/) / [Embark Studios](https://www.embark-studios.com/). 
+SIGGRAPH 2009: Beyond Programmable Shading Course.<br>
 <a id="EngelSiggraph09" href="https://www.slideshare.net/cagetu/light-prepass">Light Pre-Pass; Deferred Lighting: Latest Development</a>. [Wolfgang Engel](http://diaryofagraphicsprogrammer.blogspot.com/), [Rockstar Games](https://www.rockstargames.com/) / [The Forge](https://theforge.dev/). [SIGGRAPH 2009: Advances in Real-Time Rendering in Games Course](https://advances.realtimerendering.com/s2009/index.html).<br>
 <a id="Kaplanyan10" href="http://advances.realtimerendering.com/s2010/Kaplanyan-CryEngine3%28SIGGRAPH%202010%20Advanced%20RealTime%20Rendering%20Course%29.pdf">CryENGINE 3: Reaching the Speed of Light</a>. [Anton Kaplanyan](https://kaplanyan.com/), [Crytek](https://www.crytek.com/) / [Intel Corporation](https://www.intel.com/content/www/us/en/homepage.html). [SIGGRAPH 2010: Advances in Real-Time Rendering in Games Course](https://advances.realtimerendering.com/s2010/index.html).<br>
 <a id="Lauritzen10" href="https://www.intel.com/content/www/us/en/developer/articles/technical/deferred-rendering-for-current-and-future-rendering-pipelines.html">Deferred Rendering for Current and Future Rendering Pipelines</a>. [Andrew Lauritzen](https://dl.acm.org/profile/81310499387), [Intel Corporation](https://www.intel.com/content/www/us/en/homepage.html). SIGGRAPH 2010: Beyond Programmable Shader Course.<br>
 <a id="HaradaMcKeeYang12" href="https://diglib.eg.org/handle/10.2312/conf.EG2012.short.005-008">Forward+: Bringing Deferred Lighting to the Next Level</a>. [Takahiro Harada](https://sites.google.com/site/takahiroharada/), [AMD](https://www.amd.com/en). Jay McKee, [AMD](https://www.amd.com/en). [Jason C. Yang](https://www.linkedin.com/in/jasoncyang/), [AMD](https://www.amd.com/en) / [DGene](https://www.linkedin.com/company/dgene/). [Eurographics 2012](http://www.eurographics2012.it/).<br>
+<a id="SousaWenzelRaine13" href="https://www.crytek-hq.com/crytek/crytek-news/1509-the-rendering-technologies-of-crysis-3">The Rendering Technologies of Crysis 3</a>. [Tiago Sousa](https://www.linkedin.com/in/tsousa/), [Crytek](https://www.crytek.com/) / [id Software](https://www.idsoftware.com/). [Carsten Wenzel](https://www.linkedin.com/in/cwenzel/), [Crytek](https://www.crytek.com/) / [Cloud Imperium Games](https://cloudimperiumgames.com/). [Chris Raine](https://www.linkedin.com/in/christopher-raine-46a9654/), [Crytek](https://www.crytek.com/). [GDC 2013](https://www.gdcvault.com/free/gdc-13/).<br>
 <a id="StewartThomas13" href="https://www.gdcvault.com/play/1017627/Advanced-Visual-Effects-with-DirectX">Tiled Rendering Showdown: Forward++ vs. Deferred Rendering</a>. [Jason Stewart](https://www.linkedin.com/in/jasonestewart/), [AMD](https://www.amd.com/en). [Gareth Thomas](https://www.linkedin.com/in/gareth-thomas-032654b/), [AMD](https://www.amd.com/en). [GDC 2013](https://www.gdcvault.com/free/gdc-13/).<br>
 <a id="Pesce14" href="http://c0de517e.blogspot.com/2014/09/notes-on-real-time-renderers.html">Notes on Real-Time Renderers</a>. [Angelo Pesce](http://c0de517e.blogspot.com/), [Activision](https://www.activision.com/) / [Roblox](https://www.roblox.com/). [C0DE517E Blog](http://c0de517e.blogspot.com/).<br>
+<a id="Schulz14" href="https://www.gdcvault.com/play/1020432/Moving-to-the-Next-Generation">Moving to the Next Generation—The Rendering Technology of Ryse</a>. Nicolas Schulz, [Crytek](https://www.crytek.com/). [GDC 2014](https://www.gdcvault.com/free/gdc-14).<br>
 <a id="Olsson15" href="https://efficientshading.com/wp-content/uploads/s2015_introduction.pdf">Introduction to Real-Time Shading with Many Lights</a>. [Ola Olsson](https://efficientshading.com/), [Chalmers University of Technology](https://www.chalmers.se/en/Pages/default.aspx) / [Epic Games](https://www.epicgames.com/site/en-US/home). [SIGGRAPH 2015: Real-Time Many-Light Management and Shadows with Clustered Shading Course](http://s2015.siggraph.org/attendees/courses/sessions/real-time-many-light-management-and-shadows-clustered-shading.html).<br>
+<a id="Persson15" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fefficientshading.com%2Fwp-content%2Fuploads%2Fs2015_practical.pptx&wdOrigin=BROWSELINK">Practical Clustered Shading</a>. [Emil Persson](http://www.humus.name/), [Avalanche Studios](https://avalanchestudios.com/) / [Elemental Games](https://elemental.games/). [SIGGRAPH 2015: Real-Time Many-Light Management and Shadows with Clustered Shading Course](http://s2015.siggraph.org/attendees/courses/sessions/real-time-many-light-management-and-shadows-clustered-shading.html).<br>
+<a id="Zhdan16" href="https://www.gdcvault.com/play/1023510/Advanced-Graphics-Techniques-Tutorial-Day">Tiled Shading: Light Culling—Reaching the Speed of Light</a>. [Dmitry Zhdan](https://dl.acm.org/profile/99659432320), [NVIDIA](https://www.nvidia.com/en-us/). [GDC 2016](https://www.gdcvault.com/free/gdc-16/).<br>
+<a id="Drobot17" href="http://advances.realtimerendering.com/s2017/#_TESSELLATION_IN_CALL">Improved Culling for Tiled and Clustered Rendering</a>. [Michal Drobot](https://www.linkedin.com/in/michal-drobot/), [Infinity Ward](https://www.infinityward.com/). [SIGGRAPH 2017: Advances in Real-Time Rendering in Games Course](http://advances.realtimerendering.com/s2017/).<br>
 <a id="Arntzen20" href="https://themaister.net/blog/2020/01/10/clustered-shading-evolution-in-granite/">Clustered Shading Evolution in Granite</a>. [Hans-Kristian Arntzen](https://themaister.net/), [Arntzen Software AS](https://arntzen-software.no/). [Maister's Graphics Adventures Blog](https://themaister.net/blog/).<br>
