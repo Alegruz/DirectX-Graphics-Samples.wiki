@@ -256,6 +256,15 @@
 
 ![ForwardClusteredDurations](https://user-images.githubusercontent.com/27753696/184051828-b8fe176c-54ea-4aba-9075-0a68a122710d.png)
 
+## Overall Comparisons
+
+* Opaque
+
+![OpaqueDurations](https://user-images.githubusercontent.com/27753696/184054252-1ad3074e-11df-4b71-bc3a-6c10a3df7df2.png)
+
+![OpaqueTiledDurations](https://user-images.githubusercontent.com/27753696/184054258-35d8f5a9-107b-4f47-adfc-01a10624df26.png)
+
+
 ## Results
 
 ### Forward Pipelines
