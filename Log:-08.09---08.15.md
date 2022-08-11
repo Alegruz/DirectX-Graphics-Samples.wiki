@@ -256,7 +256,9 @@
 
 ![ForwardClusteredDurations](https://user-images.githubusercontent.com/27753696/184051828-b8fe176c-54ea-4aba-9075-0a68a122710d.png)
 
-### Results
+## Results
+
+### Forward Pipelines
 
 #### 1. Forward Rendering's baseline case is the fastest
 
@@ -274,26 +276,53 @@ The result from my test:
 
 **Thin G-Buffer Deferred Rendering's baseline case is the fastest**
 
-#### 
+#### 2. Forward Rendering requires least memory necessary
 
+#### 3. Memory footprint of all inputs
 
-Advantages of Tiled Shading:
-Disadvantages of Tiled Shading:
-1. View dependence
-    * Depth discontinuities
-2. (DICE / INTEL) UAV writing might be slower than standard PS
-3. Less accurate culling with tile granularity
-4. Frustum-primitive tests are either too coarse or too slow
+#### 4. Forward+ requires less memory traffic than compute-based deferred lighting
 
-Advantages of Clustered Shading:
-1. Performance
-    * Typically same or better than Tiled Deferred
-    * Better worst-case performance
-Disadvantages of Clustered Shading:
+### Deferred Pipelines
 
-Advantages of Thin GBuffer:
-1. Less bandwidth / memory than vanilla
-Disadvantages of Thin GBuffer:
+#### 1. Lighting costs are independent of scene complexity
+
+#### 2. Fewer draw calls
+
+#### 3. Bandwidth issue
+
+#### 4. High fill-rate
+
+* Reading lighting inputs from G-Buffer is an overhead
+
+#### 5. Accessing lighting related textures might be less cache-coherent
+
+### Thin G-Buffer
+
+#### 1. Less bandwidth / memory than Deferred
+
+### Tiled Shading
+
+#### 1. Fastest
+
+#### 2. Low bandwidth
+
+#### 3. High performance
+
+#### 4. Constant & minimal bandwidth
+
+#### 5. Depth discontinuities
+
+#### 6. Culling overhead for small light sources
+
+#### 7. UAV writing might be slower than standard PS
+
+#### 8. Frustum-primitive tests are either too coarse or too slow
+
+### Clustered Shading
+
+#### 1. Performance is typically the same or better than Tiled
+
+#### 2. No depth discontinuities
 
 # Reference
 
