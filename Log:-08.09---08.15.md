@@ -364,6 +364,51 @@ The result from my test:
             <td>91</td>
             <td>6</td>
         </tr>
+        <tr>
+            <td>Deferred Default</td>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+            <td>1</td>
+            <td>89.333333</td>
+            <td>4.333333</td>
+        </tr>
+        <tr>
+            <td>Deferred Tiled</td>
+            <td>3</td>
+            <td>1</td>
+            <td>4</td>
+            <td>4.333333</td>
+            <td>87</td>
+            <td>6</td>
+        </tr>
+        <tr>
+            <td>Deferred Tiled 2.5D Culling</td>
+            <td>3</td>
+            <td>1</td>
+            <td>4</td>
+            <td>4.666667</td>
+            <td>86.333333</td>
+            <td>6</td>
+        </tr>
+        <tr>
+            <td>Deferred Tiled 2.5D, AABB-based Culling</td>
+            <td>6</td>
+            <td>3.33333</td>
+            <td>9.33333</td>
+            <td>10</td>
+            <td>78</td>
+            <td>10.333333</td>
+        </tr>
+        <tr>
+            <td>Deferred Clustered</td>
+            <td>5</td>
+            <td>3</td>
+            <td>8</td>
+            <td>8</td>
+            <td>85.333333</td>
+            <td>9</td>
+        </tr>
     </tbody>
 </table>
 
@@ -377,10 +422,14 @@ The result from my test:
 
 #### 2. Fewer draw calls
 
-|Pipeline|Opaque Draw Calls|
-|--------|-----------------|
-|Forward |29               |
-|Forward+|29               |
+|Pipeline           |Opaque Draw Calls|
+|-------------------|-----------------|
+|Forward            |29               |
+|Forward+           |29               |
+|Forward+ 2.5D      |29               |
+|Forward+ 2.5D AABB |29               |
+|Forward Clustered  |29               |
+|Deferred Clustered |30               |
 
 #### 3. Bandwidth issue
 
