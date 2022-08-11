@@ -215,7 +215,7 @@
 |Default             |9.964964             |
 |Tiled               |4.654980             |
 |Tiled 2.5D          |4.633153             |
-|Tiled 2.5D AABB     |2.036512             |
+|Tiled 2.5D AABB     |**2.036512**         |
 |Clustered           |3.032888             |
 
 ![ForwardOpaqueDurations](https://user-images.githubusercontent.com/27753696/184051760-f6e412be-4202-46a0-8775-6882ab2b6f09.png)
@@ -225,7 +225,7 @@
 |Default             |9.076647             |
 |Tiled               |3.699028             |
 |Tiled 2.5D          |3.668801             |
-|**Tiled 2.5D AABB**     |1.131403             |
+|**Tiled 2.5D AABB** |**1.131403**         |
 |Clustered           |1.617670             |
 
 ![ForwardLightAssignmentDurations](https://user-images.githubusercontent.com/27753696/184051771-96391956-c14f-47ca-a31d-785a7a96dbb0.png)
@@ -235,7 +235,7 @@
 |Default             |8.397997             |
 |Tiled               |0.085854             |
 |Tiled 2.5D          |0.096048             |
-|**Tiled 2.5D AABB**     |0.073236             |
+|**Tiled 2.5D AABB** |**0.073236**         |
 |Clustered           |0.557746             |
 
 * Optimized & Clustered Pipelines (without the first few frames for the scene render graph)
@@ -258,7 +258,19 @@
 
 ### Results
 
-#### 1. Forward Rendering's baseline case is fastest
+#### 1. Forward Rendering's baseline case is the fastest<sup>[Pesce14](#Pesce14)</sup>
+
+![DefaultDurations](https://user-images.githubusercontent.com/27753696/184052344-b49eb532-4224-422c-9cc3-dcb927828809.png)
+
+|Pipeline            |Average Duration (ms)|
+|--------------------|---------------------|
+|Forward             |9.076647             |
+|Deferred            |8.546436             |
+|Thin G-Buffer       |8.467719             |
+
+The result from my test:
+
+**Thin G-Buffer Deferred Rendering's baseline case is the fastest**
 
 #### 
 
@@ -280,3 +292,7 @@ Disadvantages of Clustered Shading:
 Advantages of Thin GBuffer:
 1. Less bandwidth / memory than vanilla
 Disadvantages of Thin GBuffer:
+
+# Reference
+
+<a id="Pesce14" href="http://c0de517e.blogspot.com/2014/09/notes-on-real-time-renderers.html">Notes on Real-Time Renderers</a>. [Angelo Pesce](http://c0de517e.blogspot.com/), [Activision](https://www.activision.com/) / [Roblox](https://www.roblox.com/). [C0DE517E Blog](http://c0de517e.blogspot.com/).<br>
