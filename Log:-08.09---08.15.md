@@ -297,6 +297,32 @@ The result from my test:
 
 #### 2. Forward Rendering requires least memory necessary
 
+|Pipelines|Additional Memory|
+|---------|-----------------|
+|Forward  |0                |
+|Forward+ |
+
+#### 3. Memory footprint of all inputs
+
+#### 4. Forward+ requires less memory traffic than compute-based deferred lighting
+
+### Deferred Pipelines
+
+#### 1. Lighting costs are independent of scene complexity
+
+#### 2. Fewer draw calls
+
+|Pipeline           |Opaque Draw Calls|
+|-------------------|-----------------|
+|Forward            |29               |
+|Forward+           |29               |
+|Forward+ 2.5D      |29               |
+|Forward+ 2.5D AABB |29               |
+|Forward Clustered  |29               |
+|Deferred Clustered |30               |
+
+#### 3. Bandwidth issue
+
 <table>
     <thead>
         <tr>
@@ -409,29 +435,53 @@ The result from my test:
             <td>85.333333</td>
             <td>9</td>
         </tr>
+        <tr>
+            <td>Thin G-Buffer Default</td>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+            <td>1</td>
+            <td>90</td>
+            <td>4.333333</td>
+        </tr>
+        <tr>
+            <td>Thin G-Buffer Tiled</td>
+            <td>2.666667</td>
+            <td>1</td>
+            <td>3.666667</td>
+            <td>4</td>
+            <td>87</td>
+            <td>5.333333</td>
+        </tr>
+        <tr>
+            <td>Thin G-Buffer Tiled 2.5D Culling</td>
+            <td>3</td>
+            <td>1</td>
+            <td>4</td>
+            <td>4.666667</td>
+            <td>86.333333</td>
+            <td>6</td>
+        </tr>
+        <tr>
+            <td>Thin G-Buffer Tiled 2.5D, AABB-based Culling</td>
+            <td>6</td>
+            <td>3.33333</td>
+            <td>9.33333</td>
+            <td>10</td>
+            <td>78</td>
+            <td>10.333333</td>
+        </tr>
+        <tr>
+            <td>Thin G-Buffer Clustered</td>
+            <td>5</td>
+            <td>3</td>
+            <td>8</td>
+            <td>8</td>
+            <td>85.333333</td>
+            <td>9</td>
+        </tr>
     </tbody>
 </table>
-
-#### 3. Memory footprint of all inputs
-
-#### 4. Forward+ requires less memory traffic than compute-based deferred lighting
-
-### Deferred Pipelines
-
-#### 1. Lighting costs are independent of scene complexity
-
-#### 2. Fewer draw calls
-
-|Pipeline           |Opaque Draw Calls|
-|-------------------|-----------------|
-|Forward            |29               |
-|Forward+           |29               |
-|Forward+ 2.5D      |29               |
-|Forward+ 2.5D AABB |29               |
-|Forward Clustered  |29               |
-|Deferred Clustered |30               |
-
-#### 3. Bandwidth issue
 
 #### 4. High fill-rate
 
