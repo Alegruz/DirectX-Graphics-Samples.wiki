@@ -258,7 +258,9 @@
 
 ### Results
 
-#### 1. Forward Rendering's baseline case is the fastest<sup>[Pesce14](#Pesce14)</sup>
+#### 1. Forward Rendering's baseline case is the fastest
+
+[Pesce14](#Pesce14)
 
 ![DefaultDurations](https://user-images.githubusercontent.com/27753696/184052344-b49eb532-4224-422c-9cc3-dcb927828809.png)
 
