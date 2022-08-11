@@ -212,31 +212,31 @@
 
 |Pipeline            |Average Duration (ms)|
 |--------------------|---------------------|
-|Default             |9.594849             |
-|Tiled               |4.416379             |
-|Tiled 2.5D          |4.430957             |
-|Tiled 2.5D AABB     |2.029654             |
-|Clustered           |3.026203             |
+|Default             |9.964964             |
+|Tiled               |4.654980             |
+|Tiled 2.5D          |4.633153             |
+|Tiled 2.5D AABB     |2.036512             |
+|Clustered           |3.032888             |
 
 ![ForwardOpaqueDurations](https://user-images.githubusercontent.com/27753696/184051760-f6e412be-4202-46a0-8775-6882ab2b6f09.png)
 
 |Pipeline            |Average Duration (ms)|
 |--------------------|---------------------|
-|Default             |8.546436             |
-|Tiled               |3.338022             |
-|Tiled 2.5D          |3.348902             |
-|**Tiled 2.5D AABB**     |**1.088102**             |
-|Clustered           |1.510212             |
+|Default             |9.076647             |
+|Tiled               |3.699028             |
+|Tiled 2.5D          |3.668801             |
+|**Tiled 2.5D AABB**     |1.131403             |
+|Clustered           |1.617670             |
 
 ![ForwardLightAssignmentDurations](https://user-images.githubusercontent.com/27753696/184051771-96391956-c14f-47ca-a31d-785a7a96dbb0.png)
 
 |Pipeline            |Average Duration (ms)|
 |--------------------|---------------------|
 |Default             |8.397997             |
-|Tiled               |3.190026             |
-|Tiled 2.5D          |3.200823             |
-|**Tiled 2.5D AABB**     |**0.939844**             |
-|Clustered           |1.155649             |
+|Tiled               |0.085854             |
+|Tiled 2.5D          |0.096048             |
+|**Tiled 2.5D AABB**     |0.073236             |
+|Clustered           |0.557746             |
 
 * Optimized & Clustered Pipelines (without the first few frames for the scene render graph)
 
