@@ -297,10 +297,14 @@ The result from my test:
 
 #### 2. Forward Rendering requires least memory necessary
 
-|Pipelines|Additional Memory|
-|---------|-----------------|
-|Forward  |0                |
-|Forward+ |
+|Pipelines         |Additional Memory|
+|------------------|-----------------|
+|Forward           |0                |
+|Forward+          |0                |
+|Forward Clustered |0                |
+|Deferred          |0                |
+|Deferred Tiled    |0                |
+|Deferred Clustered|0                |
 
 #### 3. Memory footprint of all inputs
 
