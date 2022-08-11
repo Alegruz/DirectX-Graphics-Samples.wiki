@@ -311,13 +311,23 @@ The result from my test:
 
 #### 3. Memory footprint of all inputs
 
+* Everything must be resident at the same time!<sup>[Lauritzen10](#Lauritzen10)</sup>
+
 #### 4. Forward+ requires less memory traffic than compute-based deferred lighting
+
+* In theory – no deferred variants can beat Forward+ in terms of memory traffic<sup>[HaradaMcKeeYang12](#HaradaMcKeeYang12)</sup>
 
 ### Deferred Pipelines
 
 #### 1. Lighting costs are independent of scene complexity
 
+* Lighting cost is independent of scene complexity.<sup>[Koonce07](#Koonce07)</sup>
+* When using deferred buffers, adding more layers of effects generally results in a linear, fixed cost per frame for additional full-screen post-processing passes regardless of the number of models on screen, whereas the same effect with forward rendering exhibits an exponential cost behavior.<sup>[FilionMcNaughton08](#FilionMcNaughton08)</sup>
+* Less draw calls, fewer shader permutations, one or few lighting shaders that can be hand-optimized well.<sup>[Pesce14](#Pesce14)</sup>
+
 #### 2. Fewer draw calls
+
+* There is no additional render passes on geometry for lighting, resulting in fewer draw calls and fewer state changes required to render the scene.<sup>[Koonce07](#Koonce07)</sup>
 
 |Pipeline           |Opaque Draw Calls|
 |-------------------|-----------------|
@@ -329,6 +339,20 @@ The result from my test:
 |Deferred Clustered |30               |
 
 #### 3. Bandwidth issue
+
+* Large frame-buffer size<sup>[Calver03](#Calver03)</sup>
+* Potentially high fill-rate<sup>[Calver03](#Calver03)</sup>
+* Framebuffer bandwidth can easily get out of hand<sup>[Hargreaves04](#Hargreaves04)</sup>
+* It still needs a lot of memory to store the geometric buffer, it produces a noticeable impact on fill rate<sup>[Placeres06](#Placeres06)</sup>
+* Memory bandwidth (reading four render targets for each light)<sup>[EngelSiggraph09](#EngelSiggraph09)</sup>
+* Higher memory and bandwidth requirements<sup>[Kaplanyan10](#Kaplanyan10)</sup>
+* Requires more memory<sup>[Thibieroz11](#Thibieroz11)</sup>
+* The cost of increased memory requirements (the Gbuffer is much larger than a color buffer) and much higher memory bandwidth usage.<sup>[OlssonBilleterAssarsson13](#OlssonBilleterAssarsson13)</sup>
+* G-Buffer bandwidth consumption<sup>[StewartThomas13](#StewartThomas13)</sup>
+* Uses more memory and bandwidth. Might be slower due to more memory communication needed, especially in areas with simple lighting.<sup>[Pesce14](#Pesce14)</sup>
+* Large frame buffer<sup>[Olsson15](#Olsson15)</sup>
+* High memory bandwidth usage<sup>[Olsson15](#Olsson15)</sup>
+* Very high bandwidth on desktop due to fill-rate/bandwidth<sup>[Arntzen20](#Arntzen20)</sup>
 
 <table>
     <thead>
@@ -526,5 +550,16 @@ The result from my test:
 
 # Reference
 
+<a id="Calver03" href="https://www.beyond3d.com/content/articles/19/1">Photo-realistic Deferred Lighting</a>. [Dean Calver](https://www.linkedin.com/in/deanoc/), [Climax](https://www.climaxstudios.com/) / [Snapshot Games](https://www.snapshotgames.com/). [Beyond3D](https://www.beyond3d.com/).<br>
+<a id="Hargreaves04" href="https://my.eng.utah.edu/~cs5600/slides/Wk%209%20D3DTutorial_DeferredShading.pdf">Deferred Shading</a>. [Shawn Hargreaves](https://shawnhargreaves.com/), [Climax](https://www.climaxstudios.com/) / [Microsoft](https://www.microsoft.com/ko-kr/). [GDC 2004](https://www.gdcvault.com/free/gdc-04/)<br>
+<a id="Placeres06" href="https://gitea.yiem.net/QianMo/Real-Time-Rendering-4th-Bibliography-Collection/raw/branch/main/Chapter%201-24/[1420]%20[ShaderX5%202006]%20Overcoming%20Deferred%20Shading%20Drawbacks.pdf">Overcoming Deferred Shading Drawbacks</a>. [Frank Puig Placeres](https://www.linkedin.com/in/frank-puig-placeres-454b1633/), [University of Informatic Sciences](https://www.uci.cu/en) / [Amazon](https://www.amazon.com/). [ShaderX5](http://www.shaderx5.com/).<br>
+<a id="Koonce07" href="https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-19-deferred-shading-tabula-rasa">Deferred Shading in Tabula Rasa</a>. [Rusty Koonce](https://www.linkedin.com/in/rusty-koonce-9654819/), [NCSoft Corporation](https://kr.ncsoft.com/en/index.do) / [Facebook](https://about.facebook.com/). [GPU Gems 3](https://developer.nvidia.com/gpugems/gpugems3/foreword).<br>
+<a id="FilionMcNaughton08" href="https://developer.amd.com/wordpress/media/2013/01/Chapter05-Filion-StarCraftII.pdf">StarCraft II: Effects & Techniques</a>. [Dominic Filion](https://www.linkedin.com/in/%E2%80%8Edominic-filion-guay-258202/), [Blizzard Entertainment](https://www.blizzard.com/en-us/) / [Snap Inc.](https://www.snap.com/en-US). [Rob McNaughton](https://www.linkedin.com/in/rob-mcnaughton-4872453/), [Blizzard Entertainment](https://www.blizzard.com/en-us/). [SIGGRAPH 2008: Advances in Real-Time Rendering in 3D Graphics and Games Course](https://advances.realtimerendering.com/).<br>
+<a id="EngelSiggraph09" href="https://www.slideshare.net/cagetu/light-prepass">Light Pre-Pass; Deferred Lighting: Latest Development</a>. [Wolfgang Engel](http://diaryofagraphicsprogrammer.blogspot.com/), [Rockstar Games](https://www.rockstargames.com/) / [The Forge](https://theforge.dev/). [SIGGRAPH 2009: Advances in Real-Time Rendering in Games Course](https://advances.realtimerendering.com/s2009/index.html).<br>
+<a id="Kaplanyan10" href="http://advances.realtimerendering.com/s2010/Kaplanyan-CryEngine3%28SIGGRAPH%202010%20Advanced%20RealTime%20Rendering%20Course%29.pdf">CryENGINE 3: Reaching the Speed of Light</a>. [Anton Kaplanyan](https://kaplanyan.com/), [Crytek](https://www.crytek.com/) / [Intel Corporation](https://www.intel.com/content/www/us/en/homepage.html). [SIGGRAPH 2010: Advances in Real-Time Rendering in Games Course](https://advances.realtimerendering.com/s2010/index.html).<br>
+<a id="Lauritzen10" href="https://www.intel.com/content/www/us/en/developer/articles/technical/deferred-rendering-for-current-and-future-rendering-pipelines.html">Deferred Rendering for Current and Future Rendering Pipelines</a>. [Andrew Lauritzen](https://dl.acm.org/profile/81310499387), [Intel Corporation](https://www.intel.com/content/www/us/en/homepage.html). SIGGRAPH 2010: Beyond Programmable Shader Course.<br>
+<a id="HaradaMcKeeYang12" href="https://diglib.eg.org/handle/10.2312/conf.EG2012.short.005-008">Forward+: Bringing Deferred Lighting to the Next Level</a>. [Takahiro Harada](https://sites.google.com/site/takahiroharada/), [AMD](https://www.amd.com/en). Jay McKee, [AMD](https://www.amd.com/en). [Jason C. Yang](https://www.linkedin.com/in/jasoncyang/), [AMD](https://www.amd.com/en) / [DGene](https://www.linkedin.com/company/dgene/). [Eurographics 2012](http://www.eurographics2012.it/).<br>
+<a id="StewartThomas13" href="https://www.gdcvault.com/play/1017627/Advanced-Visual-Effects-with-DirectX">Tiled Rendering Showdown: Forward++ vs. Deferred Rendering</a>. [Jason Stewart](https://www.linkedin.com/in/jasonestewart/), [AMD](https://www.amd.com/en). [Gareth Thomas](https://www.linkedin.com/in/gareth-thomas-032654b/), [AMD](https://www.amd.com/en). [GDC 2013](https://www.gdcvault.com/free/gdc-13/).<br>
 <a id="Pesce14" href="http://c0de517e.blogspot.com/2014/09/notes-on-real-time-renderers.html">Notes on Real-Time Renderers</a>. [Angelo Pesce](http://c0de517e.blogspot.com/), [Activision](https://www.activision.com/) / [Roblox](https://www.roblox.com/). [C0DE517E Blog](http://c0de517e.blogspot.com/).<br>
 <a id="Olsson15" href="https://efficientshading.com/wp-content/uploads/s2015_introduction.pdf">Introduction to Real-Time Shading with Many Lights</a>. [Ola Olsson](https://efficientshading.com/), [Chalmers University of Technology](https://www.chalmers.se/en/Pages/default.aspx) / [Epic Games](https://www.epicgames.com/site/en-US/home). [SIGGRAPH 2015: Real-Time Many-Light Management and Shadows with Clustered Shading Course](http://s2015.siggraph.org/attendees/courses/sessions/real-time-many-light-management-and-shadows-clustered-shading.html).<br>
+<a id="Arntzen20" href="https://themaister.net/blog/2020/01/10/clustered-shading-evolution-in-granite/">Clustered Shading Evolution in Granite</a>. [Hans-Kristian Arntzen](https://themaister.net/), [Arntzen Software AS](https://arntzen-software.no/). [Maister's Graphics Adventures Blog](https://themaister.net/blog/).<br>
