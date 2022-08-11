@@ -262,8 +262,18 @@
 
 ![OpaqueDurations](https://user-images.githubusercontent.com/27753696/184054252-1ad3074e-11df-4b71-bc3a-6c10a3df7df2.png)
 
-![OpaqueTiledDurations](https://user-images.githubusercontent.com/27753696/184054258-35d8f5a9-107b-4f47-adfc-01a10624df26.png)
+|Pipeline                          |Average Duration (ms)|
+|----------------------------------|---------------------|
+|Forward Clustered                 |1.617670             |
+|Forward+ 2.5D AABB                |1.131403             |
+|Deferred Clustered                |1.510212             |
+|Deferred Tiled 2.5D AABB          |1.088102             |
+|Deferred Tiled DICE 2.5D AABB     |1.229065             |
+|Thin G-Buffer Clustered           |1.408172             |
+|**Thin G-Buffer Tiled 2.5D AABB** |**0.969980**         |
+|Thin G-Buffer DICE Tiled 2.5D AABB|1.147280             |
 
+![OpaqueTiledDurations](https://user-images.githubusercontent.com/27753696/184054258-35d8f5a9-107b-4f47-adfc-01a10624df26.png)
 
 ## Results
 
