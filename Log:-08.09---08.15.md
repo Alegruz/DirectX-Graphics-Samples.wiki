@@ -325,6 +325,32 @@ The result from my test:
 * When using deferred buffers, adding more layers of effects generally results in a linear, fixed cost per frame for additional full-screen post-processing passes regardless of the number of models on screen, whereas the same effect with forward rendering exhibits an exponential cost behavior.<sup>[FilionMcNaughton08](#FilionMcNaughton08)</sup>
 * Less draw calls, fewer shader permutations, one or few lighting shaders that can be hand-optimized well.<sup>[Pesce14](#Pesce14)</sup>
 
+![Forward+2_5dAabbLightAssignmentDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330973-b18dac8a-7438-4768-b80f-d2e7641b33a2.png)
+
+![ForwardClusteredOpaqueDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330995-ba4bed1f-9c11-46e7-92be-e3f80ecfaf41.png)
+
+![Forward+2_5dAabbDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330977-ad9cd3a8-9420-4f2d-aeef-45bf9c3558ef.png)
+
+![ForwardClusteredLightAssignmentDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330993-59ed0d18-ff0b-4b01-b990-1eca9f763d57.png)
+
+![DeferredT‎iled2_5dAabbOpaqueDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330896-485e5331-2a7a-45f0-8780-06a01de7f83f.png)
+
+![DeferredT‎iled2_5dAabbGeometryPhaseDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330870-758098c7-40ac-4af1-b2aa-c2c80c12c951.png)
+
+![DeferredT‎iled2_5dAabbLightingPhaseDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330875-7487e7ce-dc02-4b8d-9cfc-aaa7e84a6824.png)
+
+![DeferredClusteredOpaqueDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330925-eac4222e-3928-4b1e-9d8a-1e360a10312e.png)
+
+![DeferredClusteredGeometryPhaseDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330921-61609514-be33-40a6-9fec-84576bb95dc7.png)
+
+![DeferredClusteredLightingPhaseDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330922-6a0e1530-40d1-40c5-9e4f-43ed89e1419c.png)
+
+![ThinGBufferT‎iled2_5dAabbOpaqueDurationsByResolution](https://user-images.githubusercontent.com/27753696/184331069-2b4a8902-3379-45e1-84aa-e15dbf758046.png)
+
+![ThinGBufferT‎iled2_5dAabbGeometryPhaseDurationsByResolution](https://user-images.githubusercontent.com/27753696/184331074-af7c6039-01f4-4929-8315-55acc5410209.png)
+
+![ThinGBufferT‎iled2_5dAabbLightingPhaseDurationsByResolution](https://user-images.githubusercontent.com/27753696/184331078-10ca13eb-776e-4301-94b8-3c31ab2dd9e3.png)
+
 #### 2. Fewer draw calls
 
 * There is no additional render passes on geometry for lighting, resulting in fewer draw calls and fewer state changes required to render the scene.<sup>[Koonce07](#Koonce07)</sup>
