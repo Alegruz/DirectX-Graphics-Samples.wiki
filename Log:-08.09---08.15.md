@@ -573,6 +573,8 @@ The result from my test:
 
 * Culling overhead for small light sources<sup>[Andersson09](#Andersson09)</sup>
 
+![ThinGBufferTiledClusteredSmallLights](https://user-images.githubusercontent.com/27753696/184332815-272a68e1-f1ad-48de-8aec-84db1b91d0e5.png)
+
 #### 5. UAV writing might be slower than standard PS
 
 * UAV writing might be slower than standard PS<sup>[Andersson09](#Andersson09)</sup>
