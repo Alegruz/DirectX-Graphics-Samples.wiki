@@ -566,6 +566,10 @@ The result from my test:
 
 * Performance: Depth continuities? "It just works"<sup>[Persson15](#Persson15)</sup>
 
+# 08.12
+
+* Optimized clustered shading
+
 # Reference
 
 <a id="Calver03" href="https://www.beyond3d.com/content/articles/19/1">Photo-realistic Deferred Lighting</a>. [Dean Calver](https://www.linkedin.com/in/deanoc/), [Climax](https://www.climaxstudios.com/) / [Snapshot Games](https://www.snapshotgames.com/). [Beyond3D](https://www.beyond3d.com/).<br>
