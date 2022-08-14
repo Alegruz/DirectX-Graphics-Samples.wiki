@@ -579,10 +579,26 @@ The result from my test:
 
 * UAV writing might be slower than standard PS<sup>[Andersson09](#Andersson09)</sup>
 
+![ThinGBufferCSvsPSOpaqueRenderDuration](https://user-images.githubusercontent.com/27753696/184520092-6c1c7dbe-7184-4048-8c37-b6c6321f450e.png)
+
 #### 6. Frustum-primitive tests are either too coarse or too slow
 
 * Frustum primitive culling not accurate, creates false positives<sup>[Schulz14](#Schulz14)</sup>
 * Frustum-primitive tests are either too coarse or too slow<sup>[Zhdan16](#Zhdan16)</sup>
+
+![ThinGBufferFrustumVsAABBOpaqueRenderDuration](https://user-images.githubusercontent.com/27753696/184520126-5fcb56af-584b-4465-8fd3-ac19d4f44259.png)
+
+* AABB Light Density
+
+![ThinGBufferT‎iled2_5dLightDensity](https://user-images.githubusercontent.com/27753696/184521592-079a389a-12a9-46bb-aa5e-af69ba21f40d.gif)
+
+![ThinGBufferT‎iled2_5dAabbLightDensity](https://user-images.githubusercontent.com/27753696/184521349-f9c278b7-05fc-47e9-ac03-84fabbaa2e74.gif)
+
+* AABB False Positive Rate
+
+![ThinGBufferT‎iled2_5dFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184521583-11b350ea-d00e-4a2b-99d2-46136360676e.gif)
+
+![ThinGBufferT‎iled2_5dAabbFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184521465-14455ace-96f5-43af-9ff7-1ff477c89f6b.gif)
 
 ### Clustered Shading
 
