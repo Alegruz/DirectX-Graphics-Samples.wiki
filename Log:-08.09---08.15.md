@@ -588,13 +588,13 @@ The result from my test:
 
 ![ThinGBufferFrustumVsAABBOpaqueRenderDuration](https://user-images.githubusercontent.com/27753696/184520126-5fcb56af-584b-4465-8fd3-ac19d4f44259.png)
 
-* AABB Light Density
+* Light Density Frustum vs AABB
 
-![ThinGBufferT‎iled2_5dLightDensity](https://user-images.githubusercontent.com/27753696/184521592-079a389a-12a9-46bb-aa5e-af69ba21f40d.gif)
+![ThinGBufferT‎iled2_5dLightDensity](https://user-images.githubusercontent.com/27753696/184522170-5745b4cd-dd8b-48ae-afe5-c4ac0bad638a.gif)
 
 ![ThinGBufferT‎iled2_5dAabbLightDensity](https://user-images.githubusercontent.com/27753696/184521349-f9c278b7-05fc-47e9-ac03-84fabbaa2e74.gif)
 
-* AABB False Positive Rate
+* False Positive Rate Frustum vs AABB
 
 ![ThinGBufferT‎iled2_5dFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184521583-11b350ea-d00e-4a2b-99d2-46136360676e.gif)
 
@@ -605,6 +605,8 @@ The result from my test:
 #### 1. Performance is typically the same or better than Tiled
 
 * Performance: Typically same or better than Tiled Deferred<sup>[Persson15](#Persson15)</sup>
+
+![ThinGBufferOpaqueDurations](https://user-images.githubusercontent.com/27753696/184522181-04308822-6e11-4407-bdee-43d5ce72f6ce.png)
 
 #### 2. No depth discontinuities
 
