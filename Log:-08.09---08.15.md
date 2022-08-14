@@ -606,7 +606,7 @@ The result from my test:
 
 * Performance: Typically same or better than Tiled Deferred<sup>[Persson15](#Persson15)</sup>
 
-![ThinGBufferOpaqueDurations](https://user-images.githubusercontent.com/27753696/184522181-04308822-6e11-4407-bdee-43d5ce72f6ce.png)
+![ThinGBufferClusteredVsTiledOpaqueRenderDuration](https://user-images.githubusercontent.com/27753696/184522227-a0f51085-721e-41d7-af3b-881b104eec2e.png)
 
 #### 2. No depth discontinuities
 
