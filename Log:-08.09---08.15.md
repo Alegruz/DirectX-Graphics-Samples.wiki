@@ -277,7 +277,7 @@
 
 * Light Assignment / Culling
 
-![LightAssignmentCullingDurationByLightSize](https://user-images.githubusercontent.com/27753696/184625518-c1eb1074-874a-452c-9229-bab55c844a4a.png)
+![LightAssignmentCullingDuration](https://user-images.githubusercontent.com/27753696/184625764-35c88d83-9633-41e6-9f88-ca7a887e003d.png)
 
 Hardware: RTX 3060 Laptop
 
