@@ -759,13 +759,13 @@ Conclusion: **Improves performance by a small amount**. However, this isn't the 
 ![Clustered64x64x32OpaqueDuration](https://user-images.githubusercontent.com/27753696/184631772-5645db0a-2bf8-4c3e-8e4e-8f0a9e9baad4.png)
 
 
-* Light Density
+* Light Density Tiled 2.5D AABB vs Clustered
 
 ![ThinGBufferT‎iled2_5dAabbLightDensity](https://user-images.githubusercontent.com/27753696/184632653-3437a3de-875e-47da-8be6-f8d5e85d4f38.gif)
 
 ![Cluster64x64x32LightDensity](https://user-images.githubusercontent.com/27753696/184632623-5419afc8-8276-4950-905f-f92be1d96d51.gif)
 
-* False Positive Rate
+* False Positive Rate Tiled 2.5D AABB vs Clustered
 
 ![ThinGBufferT‎iled2_5dAabbFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184632683-2e89b7fd-044a-4485-b356-d3bdad273d43.gif)
 
