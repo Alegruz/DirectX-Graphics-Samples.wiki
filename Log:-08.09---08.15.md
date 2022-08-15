@@ -686,6 +686,34 @@ The result from my test:
 
 * Optimized clustered shading
 
+# 08.15
+
+## Clustered Shading Optimizations
+
+### Analysis
+
+![LightAssignmentCullingDuration](https://user-images.githubusercontent.com/27753696/184626204-6e61d420-668d-4ba6-b26f-dc5b75a66f63.png)
+
+**Problem 1: Clustered light assignment / culling takes too much time**
+
+![ThinGBufferOpaqueOptimizedDurations](https://user-images.githubusercontent.com/27753696/184626314-0aced44f-043a-48a3-836f-7c29646fb11b.png)
+
+**Problem 2: Clustered shading takes too much time**
+
+![ThinGBufferT‎iled2_5dAabbLightDensity](https://user-images.githubusercontent.com/27753696/184626362-ad905be9-b2c2-482b-9eaf-b9f7708b4d6a.png)
+Tiled 2.5D AABB Light Density
+
+![ThinGBufferClusteredLightDensity](https://user-images.githubusercontent.com/27753696/184626392-18d3d546-1af1-4e6a-9464-099af167de6b.png)
+Clustered Light Density
+
+![ThinGBufferT‎iled2_5dAabbFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184626349-85c7bc24-b2c6-4cbb-b218-b8f9ef6b0086.png)
+Tiled 2.5D AABB False Positive Rate
+
+![ThinGBufferClusteredFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184626381-c39820d8-31c8-4921-8e19-bc5e7eac1e3b.png)
+Clustered False Positive Rate
+
+**Problem 3: Worse false positive rate than tiled????**
+
 # Reference
 
 <a id="Calver03" href="https://www.beyond3d.com/content/articles/19/1">Photo-realistic Deferred Lighting</a>. [Dean Calver](https://www.linkedin.com/in/deanoc/), [Climax](https://www.climaxstudios.com/) / [Snapshot Games](https://www.snapshotgames.com/). [Beyond3D](https://www.beyond3d.com/).<br>
@@ -707,4 +735,4 @@ SIGGRAPH 2009: Beyond Programmable Shading Course.<br>
 <a id="Persson15" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fefficientshading.com%2Fwp-content%2Fuploads%2Fs2015_practical.pptx&wdOrigin=BROWSELINK">Practical Clustered Shading</a>. [Emil Persson](http://www.humus.name/), [Avalanche Studios](https://avalanchestudios.com/) / [Elemental Games](https://elemental.games/). [SIGGRAPH 2015: Real-Time Many-Light Management and Shadows with Clustered Shading Course](http://s2015.siggraph.org/attendees/courses/sessions/real-time-many-light-management-and-shadows-clustered-shading.html).<br>
 <a id="Zhdan16" href="https://www.gdcvault.com/play/1023510/Advanced-Graphics-Techniques-Tutorial-Day">Tiled Shading: Light Culling—Reaching the Speed of Light</a>. [Dmitry Zhdan](https://dl.acm.org/profile/99659432320), [NVIDIA](https://www.nvidia.com/en-us/). [GDC 2016](https://www.gdcvault.com/free/gdc-16/).<br>
 <a id="Drobot17" href="http://advances.realtimerendering.com/s2017/#_TESSELLATION_IN_CALL">Improved Culling for Tiled and Clustered Rendering</a>. [Michal Drobot](https://www.linkedin.com/in/michal-drobot/), [Infinity Ward](https://www.infinityward.com/). [SIGGRAPH 2017: Advances in Real-Time Rendering in Games Course](http://advances.realtimerendering.com/s2017/).<br>
-<a id="Arntzen20" href="https://themaister.net/blog/2020/01/10/clustered-shading-evolution-in-granite/">Clustered Shading Evolution in Granite</a>. [Hans-Kristian Arntzen](https://themaister.net/), [Arntzen Software AS](https://arntzen-software.no/). [Maister's Graphics Adventures Blog](https://themaister.net/blog/).<br>
+<a id="Arntzen20" href="https://themaister.net/blog/2020/01/10/clustered-shading-evolution-in-granite/">Clustered Shading Evolution in Granite</a>. [Hans-Kristian Arntzen](https://themaister.net/), [Arntzen Software AS](https://arntzen-software.no/). [Maister's Graphics Adventures Blog](https://themaister.net/blog/).<be>
