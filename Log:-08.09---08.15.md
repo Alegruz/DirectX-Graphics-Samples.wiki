@@ -320,11 +320,23 @@ The result from my test:
 |Forward Clustered     |2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) + 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 3,201,638,400 (Light Cluster) = 3,315,039,384 (x29)|96,136,142,136|
 |Thin GBuffer          |2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 136,074,880 (Lighting x1)|136,074,880|
 |Thin GBuffer Tiled    |2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 100,051,200 (Light Grid) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 236,126,535 (Lighting x1)|236,126,080|
-|Thin GBuffer Clustered|2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 3,201,638,400 (Light Cluster) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 3,337,713,280 (Lighting x1)|3,337,713,280|
+|Thin GBuffer Clustered|2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 
+|Thin GBuffer Tiled DICE|2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 136,074,880 (Lighting x1)|136,074,880|
+100,663,296 (Light Shadow Array) + 3,201,638,400 (Light Cluster) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 3,337,713,280 (Lighting x1)|3,337,713,280|
 
 #### 4. Forward+ requires less memory traffic than compute-based deferred lighting
 
 * In theory – no deferred variants can beat Forward+ in terms of memory traffic<sup>[HaradaMcKeeYang12](#HaradaMcKeeYang12)</sup>
+
+|Pipelines              |Reads (excluding textures, SSAO, shadow map)|Writes                                                                   |Total Memory Traffic|
+|-----------------------|--------------------------------------------|-------------------------------------------------------------------------|---|
+|Forward                |3,288,628,536                               |8,294,400 (Color) + 16,588,800 (Normal) = 24,883,200 (x29) => 721,612,800|4,010,241,336|
+|Forward+               |5,821,366,272                               |721,612,800                                                              |6,542,979,072|
+|Forward Clustered      |96,136,142,136                              |721,612,800                                                              |96,857,754,936|
+|Thin GBuffer           |136,074,880                                 |24,883,200 (G-Buffers) (x29) + 8,294,400 (Color x1) = 729,907,200        |865,982,080|
+|Thin GBuffer Tiled     |236,126,080                                 |729,907,200                                                              |966,033,280|
+|Thin GBuffer Tiled DICE|136,074,880                                 |729,907,200                                                              |865,982,080|
+|Thin GBuffer Clustered |3,337,713,280                               |729,907,200                                                              |4,067,620,480|
 
 ### Deferred Pipelines
 
