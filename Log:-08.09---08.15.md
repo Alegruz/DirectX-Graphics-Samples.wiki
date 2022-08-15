@@ -559,6 +559,8 @@ The result from my test:
 * Fastest and most flexible<sup>[Lauritzen10](#Lauritzen10)</sup>
 * High performance<sup>[Olsson15](#Olsson15)</sup>
 
+![OpaqueTiledVsDefaultDurations](https://user-images.githubusercontent.com/27753696/184581828-7283c981-12a1-469d-ae22-a5ae41cc55ed.png)
+
 #### 2. Low bandwidth
 
 * Constant & absolute minimal bandwidth<sup>[Andersson09](#Andersson09)</sup>
@@ -568,6 +570,21 @@ The result from my test:
 
 * Depth discontinuities<sup>[Olsson15](#Olsson15)</sup>
 * Suffers from depth discontinuities<sup>[Drobot17](#Drobot17)</sup>
+
+* Density Tiled vs Tiled 2.5D AABB vs Clustered
+![ThinGBufferTiledLightDensity](https://user-images.githubusercontent.com/27753696/184522370-faceb111-534e-4f0f-82e8-5c1eaafc0ba5.png)
+
+![ThinGBufferT‎iled2_5dAabbLightDensity](https://user-images.githubusercontent.com/27753696/184522367-57985816-719a-46f9-a6e3-a4ee6e863c64.png)
+
+![ThinGBufferClusteredLightDensity](https://user-images.githubusercontent.com/27753696/184522374-485ef1a5-0231-4479-a70e-36e205d0d912.png)
+
+* False Positive Rate Tiled vs Tiled 2.5D AABB vs Clustered
+
+![ThinGBufferTiledFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184522387-04f6b10f-e92a-4543-91c4-2a0391b77ab5.png)
+
+![ThinGBufferT‎iled2_5dAabbFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184522362-47661c5c-1d01-44aa-8e0e-b32d5d5e17bf.png)
+
+![ThinGBufferClusteredFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184522373-d44c6523-3034-4715-8904-bd1d31b24a45.png)
 
 #### 4. Culling overhead for small light sources
 
