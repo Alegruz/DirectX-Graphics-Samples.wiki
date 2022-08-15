@@ -744,7 +744,19 @@ Clustered False Positive Rate
 
 Conclusion: **Improves performance by a small amount**. However, this isn't the main bottleneck of the pipeline.
 
-### 2. 
+### 2. Try Different Cluster Sizes
+
+#### 64 x 64 x 16
+
+![Clustered64x64x16LightAssignmentCullingDuration](https://user-images.githubusercontent.com/27753696/184631422-d2bc23e7-3632-449a-8efd-aa218637465c.png)
+
+![Clustered64x64x16OpaqueDuration](https://user-images.githubusercontent.com/27753696/184631428-63140f25-00f2-4880-9aea-b992f2c098af.png)
+
+#### 64 x 64 x 32
+
+![Clustered64x64x32LightAssignmentCullingDuration](https://user-images.githubusercontent.com/27753696/184631763-74441dcb-90e2-4b0d-9038-aa8232e11cb2.png)
+
+![Clustered64x64x32OpaqueDuration](https://user-images.githubusercontent.com/27753696/184631772-5645db0a-2bf8-4c3e-8e4e-8f0a9e9baad4.png)
 
 # Reference
 
