@@ -111,7 +111,7 @@ One of the key disadvantages of tiled shading is **depth continuity**. When ther
 8.      Compute the depth planes of the frustum using ldsMinZ, ldsMaxZ
 9.      ldsDepthMask &larr; atomicOr(1 << getCellIndex(z))
 10.     Per light source
-11.       if light source intersects with the frustum then
+11.       if the light source intersects with the frustum then
 12.         lightDepthMask &larr; compute mask using light extent
 13.         if ldsDepthMask ∧ lightDepthMask then
 14.           append light to tile list
@@ -123,7 +123,7 @@ Clustered shading is a higher-dimensional tiled shading such that tiled shading 
 
 ## 2.4. Deferred Rendering
 
-The goal of the deferred rendering is to solve the overdraw issue by decoupling shading from geometric complexity<sup>[Olsson15](#Olsson15)</sup>. The bottleneck of a rendering pipeline is normally the pixel shader due to the complex lighting work it has to compute. When overdraw occurs, hidden fragments consumes such computing power which is ultimately unnecessary. Thus, deferred rendering splits the shading pass into two passes: the geometry pass and the lighting pass. Geometry pass simply writes the data needed for light shadings such as normals, diffuse albedos, etc. into multiple render targets or MRTs. This buffer is called the Geometry buffer, or the G-Buffer. Lighting pass reads the G-Buffer and lighting-related data such as shadow maps to perform the final shading.
+The goal of the deferred rendering is to solve the overdraw issue by decoupling shading from geometric complexity<sup>[Olsson15](#Olsson15)</sup>. The bottleneck of a rendering pipeline is normally the pixel shader due to the complex lighting work it has to compute. When overdraw occurs, hidden fragments consume such computing power which is ultimately unnecessary. Thus, deferred rendering splits the shading pass into two passes: the geometry pass and the lighting pass. Geometry pass simply writes the data needed for light shadings such as normals, diffuse albedos, etc. into multiple render targets or MRTs. This buffer is called the Geometry buffer, or the G-Buffer. Lighting pass reads the G-Buffer and lighting-related data such as shadow maps to perform the final shading.
 
 Traditional deferred shading:<sup>[Andersson09](#Andersson09)</sup>
 
