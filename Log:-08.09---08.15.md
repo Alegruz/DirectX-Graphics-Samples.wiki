@@ -714,6 +714,10 @@ Clustered False Positive Rate
 
 **Problem 3: Worse false positive rate than tiled????**
 
+![ClusteredLightAssignmentCullingDurationAnalysispng](https://user-images.githubusercontent.com/27753696/184630347-94f8e8b8-c2ef-4f10-b2d3-4fdbc0646764.png)
+
+**Problem 4: Light Assignment / Culling is the bottleneck**
+
 ## Solutions
 
 ### 1. Heuristic Light Cluster Size
@@ -739,6 +743,8 @@ Clustered False Positive Rate
 |Heuristic Cluster Size|5.165123|
 
 Conclusion: **Improves performance by a small amount**. However, this isn't the main bottleneck of the pipeline.
+
+### 2. 
 
 # Reference
 
