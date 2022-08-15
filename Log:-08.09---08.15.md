@@ -714,6 +714,32 @@ Clustered False Positive Rate
 
 **Problem 3: Worse false positive rate than tiled????**
 
+## Solutions
+
+### 1. Heuristic Light Cluster Size
+
+* Light Assignment / Culling Comparison
+
+![HeuristicClusterSizeLightAssignmentCullingDuration](https://user-images.githubusercontent.com/27753696/184628514-1f599a0c-9d36-4c4e-b484-9083e9d9ff4e.png)
+
+|Pipeline              |Duration|
+|----------------------|--------|
+|Tiled 2.5D AABB       |0.209762|
+|Clustered             |2.720849|
+|Heuristic Cluster Size|2.720396|
+
+* Opaque Render
+
+![HeuristicClusterSizeOpaqueRenderDuration](https://user-images.githubusercontent.com/27753696/184628635-6748fc24-ed6f-447e-b12d-e3f8da8782ec.png)
+
+|Pipeline              |Duration|
+|----------------------|--------|
+|Tiled 2.5D AABB       |3.374451|
+|Clustered             |5.160201|
+|Heuristic Cluster Size|5.165123|
+
+Conclusion: **Improves performance by a small amount**. However, this isn't the main bottleneck of the pipeline.
+
 # Reference
 
 <a id="Calver03" href="https://www.beyond3d.com/content/articles/19/1">Photo-realistic Deferred Lighting</a>. [Dean Calver](https://www.linkedin.com/in/deanoc/), [Climax](https://www.climaxstudios.com/) / [Snapshot Games](https://www.snapshotgames.com/). [Beyond3D](https://www.beyond3d.com/).<br>
