@@ -590,7 +590,11 @@ The result from my test:
 
 * Culling overhead for small light sources<sup>[Andersson09](#Andersson09)</sup>
 
-![ThinGBufferTiledClusteredSmallLights](https://user-images.githubusercontent.com/27753696/184332815-272a68e1-f1ad-48de-8aec-84db1b91d0e5.png)
+![ThinGBufferTiledLightAssignmentCullingDurationByLightSize](https://user-images.githubusercontent.com/27753696/184585461-1c5791d7-7cd8-4a83-a2c0-97186efc2280.png)
+
+![ThinGBufferTiledDiceLightAssignmentCullingDurationByLightSize](https://user-images.githubusercontent.com/27753696/184585473-65ac2ba5-c246-4868-80af-9a2717fae641.png)
+
+![ClusteredLightAssignmentCullingDurationByLightSize](https://user-images.githubusercontent.com/27753696/184585445-7a71af92-c40e-40d5-afe2-01589469c923.png)
 
 #### 5. UAV writing might be slower than standard PS
 
