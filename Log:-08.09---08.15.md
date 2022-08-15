@@ -304,10 +304,10 @@ The result from my test:
 |----------------------|-----------------|
 |Forward               |0                |
 |Forward+              |69,568 (depth bounds) + 22,272 (light buffer) + 100,051,200 (light grid) = 100,143,040|
-|Forward Clustered     |0                |
-|Thin GBuffer          |0                |
-|Thin GBuffer Tiled    |0                |
-|Thin GBuffer Clustered|0                |
+|Forward Clustered     |4,177,920 (light cluster AABB) + 22,272 (light buffer) + 3,201,638,400 (light cluster) = 3,205,838,592|
+|Thin GBuffer          |24,883,200 (G-Buffers)|
+|Thin GBuffer Tiled    |69,568 (depth bounds) + 22,272 (light buffer) + 100,051,200 (light grid) + 24,883,200 (G-Buffers) = 125,026,240|
+|Thin GBuffer Clustered|4,177,920 (light cluster AABB) + 22,272 (light buffer) + 3,201,638,400 (light cluster) + 24,883,200 (G-Buffers) = 3,230,721,792|
 
 #### 3. Memory footprint of all inputs
 
@@ -316,10 +316,10 @@ The result from my test:
 |Pipelines             |Additional Memory|
 |----------------------|-----------------|
 |Forward               |0                |
-|Forward+              |0                |
-|Forward Clustered     |0                |
+|Forward+              |2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) + 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 100,051,200 (Light Grid) = 213,452,184|
+|Forward Clustered     ||
 |Thin GBuffer          |0                |
-|Thin GBuffer Tiled    |0                |
+|Thin GBuffer Tiled    |2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) /  22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 100,051,200 (Light Grid) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 236,126,535 (Lighting x1)|
 |Thin GBuffer Clustered|0                |
 
 #### 4. Forward+ requires less memory traffic than compute-based deferred lighting
