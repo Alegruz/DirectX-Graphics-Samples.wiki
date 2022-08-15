@@ -275,6 +275,19 @@
 
 ![OpaqueTiledDurations](https://user-images.githubusercontent.com/27753696/184054258-35d8f5a9-107b-4f47-adfc-01a10624df26.png)
 
+* Light Assignment / Culling
+
+![LightAssignmentCullingDurationByLightSize](https://user-images.githubusercontent.com/27753696/184625518-c1eb1074-874a-452c-9229-bab55c844a4a.png)
+
+Hardware: RTX 3060 Laptop
+
+|Pipeline                     |Average Duration (ms)|
+|-----------------------------|---------------------|
+|Thin G-Buffer Clustered      |2.711307             |
+|**Thin G-Buffer Tiled**      |**0.178250**         |
+|Thin G-Buffer Tiled 2.5D     |0.237346             |
+|Thin G-Buffer Tiled 2.5D AABB|0.212892             |
+
 ## Results
 
 ### Forward Pipelines
