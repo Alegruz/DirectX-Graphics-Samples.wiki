@@ -300,18 +300,27 @@ The result from my test:
 * Least memory necessary (least bandwidth, at least in theory). <sup>[Pesce14](#Pesce14)</sup>
 * Low storage overhead<sup>[Olsson15](#Olsson15)</sup>
 
-|Pipelines         |Additional Memory|
-|------------------|-----------------|
-|Forward           |0                |
-|Forward+          |0                |
-|Forward Clustered |0                |
-|Deferred          |0                |
-|Deferred Tiled    |0                |
-|Deferred Clustered|0                |
+|Pipelines             |Additional Memory|
+|----------------------|-----------------|
+|Forward               |0                |
+|Forward+              |69,568 (depth bounds) + 22,272 (light buffer) + 100,051,200 (light grid) = 100,143,040|
+|Forward Clustered     |0                |
+|Thin GBuffer          |0                |
+|Thin GBuffer Tiled    |0                |
+|Thin GBuffer Clustered|0                |
 
 #### 3. Memory footprint of all inputs
 
 * Everything must be resident at the same time!<sup>[Lauritzen10](#Lauritzen10)</sup>
+
+|Pipelines             |Additional Memory|
+|----------------------|-----------------|
+|Forward               |0                |
+|Forward+              |0                |
+|Forward Clustered     |0                |
+|Thin GBuffer          |0                |
+|Thin GBuffer Tiled    |0                |
+|Thin GBuffer Clustered|0                |
 
 #### 4. Forward+ requires less memory traffic than compute-based deferred lighting
 
