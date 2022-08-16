@@ -423,7 +423,7 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
 **Thin G-Buffer Deferred Rendering's baseline case is the fastest**
 
 
-#### 4.2.2. Memory footprint of all inputs
+### 4.2.2. Memory footprint of all inputs
 
 * Forward Rendering
   * Least memory necessary (least bandwidth, at least in theory).<sup>[Pesce14](#Pesce14)</sup>
@@ -472,7 +472,7 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
 
 ![ThinGBufferT‎iled2_5dAabbLightingPhaseDurationsByResolution](https://user-images.githubusercontent.com/27753696/184331078-10ca13eb-776e-4301-94b8-3c31ab2dd9e3.png)
 
-#### 4.2.4. Bandwidth Analysis
+### 4.2.4. Bandwidth Analysis
 
 * Deferred Rendering
   * Large frame-buffer size<sup>[Calver03](#Calver03)</sup>
