@@ -236,9 +236,9 @@ Lighting Pass
 
 # 3. Analysis
 
-## Profiling
+## 3.1. Profiling
 
-* Opaque
+### 3.1.1. Opaque
 
 ![OpaqueOptimizedDurations](https://user-images.githubusercontent.com/27753696/184781866-ac30a44d-a0c8-47b6-bd17-716f76d52a85.png)
 
@@ -250,7 +250,7 @@ Lighting Pass
 |**Thin G-Buffer Tiled 2.5D AABB** |**0.937515**         |
 |Thin G-Buffer DICE Tiled 2.5D AABB|1.220289             |
 
-* Light Assignment
+### 3.1.2. Light Assignment
 
 ![LightAssignmentOptimizedDuration](https://user-images.githubusercontent.com/27753696/184782185-48412414-3140-40fe-b6ef-96af44c0fd62.png)
 
@@ -261,13 +261,15 @@ Lighting Pass
 |Thin G-Buffer Clustered      |0.079354             |
 |Thin G-Buffer Tiled 2.5D AABB|0.068321             |
 
-## Results
+### 3.1.3. Geometry Pass
 
-### Forward Pipelines
+### 3.1.4. Lighting Pass
 
-#### 1. Forward Rendering's baseline case is the fastest
+## 3.2. Forward Rendering
 
-[Pesce14](#Pesce14)
+### 3.2.1. Advantages
+
+#### 3.2.1.1. Fastest in its baseline case (single light per pixel, "simple" shaders, or even baked lighting)<sup>[Pesce14](#Pesce14)</sup>
 
 ![DefaultDurations](https://user-images.githubusercontent.com/27753696/184052344-b49eb532-4224-422c-9cc3-dcb927828809.png)
 
@@ -281,10 +283,13 @@ The result from my test:
 
 **Thin G-Buffer Deferred Rendering's baseline case is the fastest**
 
-#### 2. Forward Rendering requires the least memory necessary
+### 3.2.2. Disadvantages
+
+#### 3.2.2.1. Memory footprint of all inputs because everything must be resident at the same time<sup>[Lauritzen10](#Lauritzen10)</sup>
 
 * Least memory necessary (least bandwidth, at least in theory). <sup>[Pesce14](#Pesce14)</sup>
 * Low storage overhead<sup>[Olsson15](#Olsson15)</sup>
+* Everything must be resident at the same time!<sup>[Lauritzen10](#Lauritzen10)</sup>
 
 |Pipelines             |Additional Memory|
 |----------------------|-----------------|
@@ -294,10 +299,6 @@ The result from my test:
 |Thin GBuffer          |24,883,200 (G-Buffers)|
 |Thin GBuffer Tiled    |69,568 (depth bounds) + 22,272 (light buffer) + 100,051,200 (light grid) + 24,883,200 (G-Buffers) = 125,026,240|
 |Thin GBuffer Clustered|4,177,920 (light cluster AABB) + 22,272 (light buffer) + 3,201,638,400 (light cluster) + 24,883,200 (G-Buffers) = 3,230,721,792|
-
-#### 3. Memory footprint of all inputs
-
-* Everything must be resident at the same time!<sup>[Lauritzen10](#Lauritzen10)</sup>
 
 |Pipelines             |Additional Memory|Total Memory Footprint (excluding textures, SSAO, shadow map)|
 |----------------------|-----------------|-------------------------------------------------------------|
@@ -310,23 +311,11 @@ The result from my test:
 |Thin GBuffer Tiled DICE|2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 136,074,880 (Lighting x1)|136,074,880|
 100,663,296 (Light Shadow Array) + 3,201,638,400 (Light Cluster) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 3,337,713,280 (Lighting x1)|3,337,713,280|
 
-#### 4. Forward+ requires less memory traffic than compute-based deferred lighting
+## 3.3. Deferred Rendering
 
-* In theory – no deferred variants can beat Forward+ in terms of memory traffic<sup>[HaradaMcKeeYang12](#HaradaMcKeeYang12)</sup>
+### 3.3.1. Advantages
 
-|Pipelines              |Reads (excluding textures, SSAO, shadow map)|Writes                                                                   |Total Memory Traffic|
-|-----------------------|--------------------------------------------|-------------------------------------------------------------------------|---|
-|Forward                |3,288,628,536                               |8,294,400 (Color) + 16,588,800 (Normal) = 24,883,200 (x29) => 721,612,800|4,010,241,336|
-|Forward+               |5,821,366,272                               |721,612,800                                                              |6,542,979,072|
-|Forward Clustered      |96,136,142,136                              |721,612,800                                                              |96,857,754,936|
-|Thin GBuffer           |136,074,880                                 |24,883,200 (G-Buffers) (x29) + 8,294,400 (Color x1) = 729,907,200        |865,982,080|
-|Thin GBuffer Tiled     |236,126,080                                 |729,907,200                                                              |966,033,280|
-|Thin GBuffer Tiled DICE|136,074,880                                 |729,907,200                                                              |865,982,080|
-|Thin GBuffer Clustered |3,337,713,280                               |729,907,200                                                              |4,067,620,480|
-
-### Deferred Pipelines
-
-#### 1. Lighting costs are independent of scene complexity
+#### 3.3.1.1. Predictable performance proportional to the lights' screen-space areas<sup>[Shishkovtsov05](#Shishkovtsov05)</sup>
 
 * Lighting cost is independent of scene complexity.<sup>[Koonce07](#Koonce07)</sup>
 * When using deferred buffers, adding more layers of effects generally results in a linear, fixed cost per frame for additional full-screen post-processing passes regardless of the number of models on screen, whereas the same effect with forward rendering exhibits an exponential cost behavior.<sup>[FilionMcNaughton08](#FilionMcNaughton08)</sup>
@@ -358,20 +347,16 @@ The result from my test:
 
 ![ThinGBufferT‎iled2_5dAabbLightingPhaseDurationsByResolution](https://user-images.githubusercontent.com/27753696/184331078-10ca13eb-776e-4301-94b8-3c31ab2dd9e3.png)
 
-#### 2. Fewer draw calls
+#### 3.3.1.2. Render each triangle exactly once<sup>[Hargreaves04](#Hargreaves04)</sup>
+#### 3.3.1.3. Shade each visible pixel exactly once<sup>[Hargreaves04](#Hargreaves04)</sup>
+#### 3.3.1.4. Lighting costs are independent of scene complexity<sup>[Koonce07](#Koonce07)</sup>
+#### 3.3.1.5. Faster lighting<sup>[KnightRitchieParrish11](#KnightRitchieParrish11)</sup>
 
-* There is no additional render passes on geometry for lighting, resulting in fewer draw calls and fewer state changes required to render the scene.<sup>[Koonce07](#Koonce07)</sup>
+### 3.3.2. Disadvantages:
 
-|Pipeline           |Opaque Draw Calls|
-|-------------------|-----------------|
-|Forward            |29               |
-|Forward+           |29               |
-|Forward+ 2.5D      |29               |
-|Forward+ 2.5D AABB |29               |
-|Forward Clustered  |29               |
-|Deferred Clustered |30               |
+#### 3.3.2.1. Large frame-buffer size<sup>[Calver03](#Calver03)</sup>
 
-#### 3. Bandwidth issue
+#### 3.3.2.2. Potentially high fill-rate<sup>[Calver03](#Calver03)</sup>
 
 * Large frame-buffer size<sup>[Calver03](#Calver03)</sup>
 * Potentially high fill-rate<sup>[Calver03](#Calver03)</sup>
@@ -549,36 +534,29 @@ The result from my test:
     </tbody>
 </table>
 
-#### 4. Accessing lighting-related textures might be less cache-coherent
+## 3.4. Tiled Shading
 
-* Accessing lighting related textures (gobos, cubemaps) might be less cache-coherent.<sup>[Pesce14](#Pesce14)</sup>
+### 3.4.1. Advantages
 
-### Thin G-Buffer
+#### 3.4.1.1. Compared to forward rendering, it handles dynamic lights will good culling<sup>[Pesce14](#Pesce14)</sup>
 
-#### 1. Less bandwidth/memory than Deferred
+#### 3.4.1.2. Fastest and most flexible<sup>[Lauritzen10](#Lauritzen10)</sup>
 
-* Deferred Rendering for less BW/Memory than vanilla<sup>[SousaWenzelRaine13](#SousaWenzelRaine13)</sup>
+#### 3.4.1.3. Low bandwidth<sup>[Olsson15](#Olsson15)</sup>
 
-### Tiled Shading
+### 3.4.2. Disadvantages:
 
-#### 1. Fastest
+#### 3.4.2.1. Frustum-primitive tests are either too coarse or too slow<sup>[Zhdan16](#Zhdan16)</sup>
 
-* Fastest and most flexible<sup>[Lauritzen10](#Lauritzen10)</sup>
-* High performance<sup>[Olsson15](#Olsson15)</sup>
+* Frustum primitive culling not accurate, creates false positives<sup>[Schulz14](#Schulz14)</sup>
+* Frustum-primitive tests are either too coarse or too slow<sup>[Zhdan16](#Zhdan16)</sup>
 
-![OpaqueTiledVsDefaultDurations](https://user-images.githubusercontent.com/27753696/184581828-7283c981-12a1-469d-ae22-a5ae41cc55ed.png)
+![ThinGBufferFrustumVsAABBOpaqueRenderDuration](https://user-images.githubusercontent.com/27753696/184520126-5fcb56af-584b-4465-8fd3-ac19d4f44259.png)
 
-#### 2. Low bandwidth
-
-* Constant & absolute minimal bandwidth<sup>[Andersson09](#Andersson09)</sup>
-* Low bandwidth<sup>[Olsson15](#Olsson15)</sup>
-
-#### 3. Depth discontinuities
-
-* Depth discontinuities<sup>[Olsson15](#Olsson15)</sup>
-* Suffers from depth discontinuities<sup>[Drobot17](#Drobot17)</sup>
+#### 3.4.2.2. Frustum primitive culling is not accurate and creates false positives<sup>[Schulz14](#Schulz14)</sup>
 
 * Density Tiled vs Tiled 2.5D AABB vs Clustered
+
 ![ThinGBufferTiledLightDensity](https://user-images.githubusercontent.com/27753696/184522370-faceb111-534e-4f0f-82e8-5c1eaafc0ba5.png)
 
 ![ThinGBufferT‎iled2_5dAabbLightDensity](https://user-images.githubusercontent.com/27753696/184522367-57985816-719a-46f9-a6e3-a4ee6e863c64.png)
@@ -593,9 +571,11 @@ The result from my test:
 
 ![ThinGBufferClusteredFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184522373-d44c6523-3034-4715-8904-bd1d31b24a45.png)
 
-#### 4. Culling overhead for small light sources
+#### 3.4.2.3. UAV writing might be slower than standard PS<sup>[Andersson09](#Andersson09)</sup>
 
-* Culling overhead for small light sources<sup>[Andersson09](#Andersson09)</sup>
+![ThinGBufferCSvsPSOpaqueRenderDuration](https://user-images.githubusercontent.com/27753696/184520092-6c1c7dbe-7184-4048-8c37-b6c6321f450e.png)
+
+#### 3.4.2.4. Culling overhead for small light sources<sup>[Andersson09](#Andersson09)</sup>
 
 ![ThinGBufferTiledLightAssignmentCullingDurationByLightSize](https://user-images.githubusercontent.com/27753696/184585461-1c5791d7-7cd8-4a83-a2c0-97186efc2280.png)
 
@@ -603,63 +583,23 @@ The result from my test:
 
 ![ClusteredLightAssignmentCullingDurationByLightSize](https://user-images.githubusercontent.com/27753696/184585445-7a71af92-c40e-40d5-afe2-01589469c923.png)
 
-#### 5. UAV writing might be slower than standard PS
+## 3.5. Clustered Shading
 
-* UAV writing might be slower than standard PS<sup>[Andersson09](#Andersson09)</sup>
+### 3.5.1. Advantages
 
-![ThinGBufferCSvsPSOpaqueRenderDuration](https://user-images.githubusercontent.com/27753696/184520092-6c1c7dbe-7184-4048-8c37-b6c6321f450e.png)
-
-#### 6. Frustum-primitive tests are either too coarse or too slow
-
-* Frustum primitive culling not accurate, creates false positives<sup>[Schulz14](#Schulz14)</sup>
-* Frustum-primitive tests are either too coarse or too slow<sup>[Zhdan16](#Zhdan16)</sup>
-
-![ThinGBufferFrustumVsAABBOpaqueRenderDuration](https://user-images.githubusercontent.com/27753696/184520126-5fcb56af-584b-4465-8fd3-ac19d4f44259.png)
-
-* Light Density Frustum vs AABB
-
-![ThinGBufferT‎iled2_5dLightDensity](https://user-images.githubusercontent.com/27753696/184522170-5745b4cd-dd8b-48ae-afe5-c4ac0bad638a.gif)
-
-![ThinGBufferT‎iled2_5dAabbLightDensity](https://user-images.githubusercontent.com/27753696/184521349-f9c278b7-05fc-47e9-ac03-84fabbaa2e74.gif)
-
-* False Positive Rate Frustum vs AABB
-
-![ThinGBufferT‎iled2_5dFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184521583-11b350ea-d00e-4a2b-99d2-46136360676e.gif)
-
-![ThinGBufferT‎iled2_5dAabbFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184521465-14455ace-96f5-43af-9ff7-1ff477c89f6b.gif)
-
-### Clustered Shading
-
-#### 1. Performance is typically the same or better than Tiled
-
-* Performance: Typically same or better than Tiled Deferred<sup>[Persson15](#Persson15)</sup>
+#### 3.5.1.1. Performance<sup>[Persson15](#Persson15)</sup>
 
 ![ThinGBufferClusteredVsTiledOpaqueRenderDuration](https://user-images.githubusercontent.com/27753696/184522227-a0f51085-721e-41d7-af3b-881b104eec2e.png)
 
-#### 2. No depth discontinuities
+## 3.6. Thin G-Buffer
 
-* Performance: Depth continuities? "It just works"<sup>[Persson15](#Persson15)</sup>
+### 3.6.1. Advantages
 
-* Density Tiled vs Tiled 2.5D AABB vs Clustered
-![ThinGBufferTiledLightDensity](https://user-images.githubusercontent.com/27753696/184522370-faceb111-534e-4f0f-82e8-5c1eaafc0ba5.png)
-
-![ThinGBufferT‎iled2_5dAabbLightDensity](https://user-images.githubusercontent.com/27753696/184522367-57985816-719a-46f9-a6e3-a4ee6e863c64.png)
-
-![ThinGBufferClusteredLightDensity](https://user-images.githubusercontent.com/27753696/184522374-485ef1a5-0231-4479-a70e-36e205d0d912.png)
-
-* False Positive Rate Tiled vs Tiled 2.5D AABB vs Clustered
-
-![ThinGBufferTiledFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184522387-04f6b10f-e92a-4543-91c4-2a0391b77ab5.png)
-
-![ThinGBufferT‎iled2_5dAabbFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184522362-47661c5c-1d01-44aa-8e0e-b32d5d5e17bf.png)
-
-![ThinGBufferClusteredFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184522373-d44c6523-3034-4715-8904-bd1d31b24a45.png)
+#### 3.6.1.1. Less bandwidth/memory<sup>[SousaWenzelRaine13](#SousaWenzelRaine13)</sup>
 
 # 4. Optimizations
 
-## Clustered Shading Optimizations
-
-### Analysis
+## 4.1. Analysis
 
 ![LightAssignmentCullingDuration](https://user-images.githubusercontent.com/27753696/184626204-6e61d420-668d-4ba6-b26f-dc5b75a66f63.png)
 
@@ -687,9 +627,9 @@ Clustered False Positive Rate
 
 **Problem 4: Light Assignment / Culling is the bottleneck**
 
-## Solutions
+## 4.2. Solutions
 
-### 1. Heuristic Light Cluster Size
+### 4.2.1. Heuristic Light Cluster Size
 
 * Light Assignment / Culling Comparison
 
@@ -713,20 +653,19 @@ Clustered False Positive Rate
 
 Conclusion: **Improves performance by a small amount**. However, this isn't the main bottleneck of the pipeline.
 
-### 2. Try Different Cluster Sizes
+### 4.2.2. Try Different Cluster Sizes
 
-#### 64 x 64 x 16
+#### 4.2.2.1. 64 x 64 x 16
 
 ![Clustered64x64x16LightAssignmentCullingDuration](https://user-images.githubusercontent.com/27753696/184631422-d2bc23e7-3632-449a-8efd-aa218637465c.png)
 
 ![Clustered64x64x16OpaqueDuration](https://user-images.githubusercontent.com/27753696/184631428-63140f25-00f2-4880-9aea-b992f2c098af.png)
 
-#### 64 x 64 x 32
+#### 4.2.2.2. 64 x 64 x 32
 
 ![Clustered64x64x32LightAssignmentCullingDuration](https://user-images.githubusercontent.com/27753696/184631763-74441dcb-90e2-4b0d-9038-aa8232e11cb2.png)
 
 ![Clustered64x64x32OpaqueDuration](https://user-images.githubusercontent.com/27753696/184631772-5645db0a-2bf8-4c3e-8e4e-8f0a9e9baad4.png)
-
 
 * Light Density Tiled 2.5D AABB vs Clustered
 
