@@ -234,11 +234,35 @@ Geometry Pass
 Lighting Pass
 ```
 
-# 3. Analysis
+# 3. Implementations
 
-## 3.1. Profiling
+## 3.1. Forward Pipelines
 
-### 3.1.1. Opaque
+### 3.1.1. Baseline
+
+### 3.1.2. Forward+
+
+### 3.1.3. Forward+ 2.5D Culling, AABB-based Culling
+
+### 3.1.4. Forward Clustered
+
+## 3.2. Deferred Pipelines
+
+### 3.2.1. Baseline
+
+### 3.2.2. Deferred Tiled 
+
+### 3.2.3. Deferred Tiled 2.5D Culling, AABB-based Culling
+
+![Tiled2_5dAabbPipeline](https://user-images.githubusercontent.com/27753696/184786416-2dfe5dd4-bfaa-473d-847a-c22aa1314c24.png)
+
+### 3.2.4. Deferred Clustered
+
+# 4. Analysis
+
+## 4.1. Profiling
+
+### 4.1.1. Opaque
 
 ![OpaqueOptimizedDurations](https://user-images.githubusercontent.com/27753696/184781866-ac30a44d-a0c8-47b6-bd17-716f76d52a85.png)
 
@@ -250,7 +274,7 @@ Lighting Pass
 |**Thin G-Buffer Tiled 2.5D AABB** |**0.937515**         |
 |Thin G-Buffer DICE Tiled 2.5D AABB|1.220289             |
 
-### 3.1.2. Light Assignment
+### 4.1.2. Light Assignment
 
 ![LightAssignmentOptimizedDuration](https://user-images.githubusercontent.com/27753696/184782185-48412414-3140-40fe-b6ef-96af44c0fd62.png)
 
@@ -261,7 +285,7 @@ Lighting Pass
 |Thin G-Buffer Clustered      |0.079354             |
 |Thin G-Buffer Tiled 2.5D AABB|0.068321             |
 
-### 3.1.3. Geometry Pass
+### 4.1.3. Geometry Pass
 
 GBuffer Layout:
 
@@ -357,7 +381,7 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
 |Killzone G-Buffer Tiled 2.5D AABB|0.148213             |
 |Thin G-Buffer Tiled 2.5D AABB    |0.135288             |
 
-### 3.1.4. Lighting Pass
+### 4.1.4. Lighting Pass
 
 ![LightingPhaseOptimizedDurations](https://user-images.githubusercontent.com/27753696/184784373-86eb3e98-0960-4080-a2f5-7944bd1000b4.png)
 
@@ -368,9 +392,9 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
 |Thin G-Buffer Tiled DICE 2.5D AABB|1.084885             |
 |Thin G-Buffer Clustered           |1.135321             |
 
-## 3.2. Comparisons
+## 4.2. Comparisons
 
-### 3.2.1. Fastest in its baseline case (single light per pixel, "simple" shaders, or even baked lighting)<sup>[Pesce14](#Pesce14)</sup>
+### 4.2.1. Fastest in its baseline case (single light per pixel, "simple" shaders, or even baked lighting)<sup>[Pesce14](#Pesce14)</sup>
 
 ![DefaultDurations](https://user-images.githubusercontent.com/27753696/184052344-b49eb532-4224-422c-9cc3-dcb927828809.png)
 
@@ -383,7 +407,7 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
 **Thin G-Buffer Deferred Rendering's baseline case is the fastest**
 
 
-#### 3.2.2. Memory footprint of all inputs
+#### 4.2.2. Memory footprint of all inputs
 
 * Forward Rendering
   * Least memory necessary (least bandwidth, at least in theory).<sup>[Pesce14](#Pesce14)</sup>
@@ -413,7 +437,7 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
 
 **Thin G-Buffer Tiled DICE compute-based rendering requires the least memory footprint whereas Forward clustered rendering requires the most memory footprint.**
 
-### 3.2.3. Performance Scalability by Screen Resolution
+### 4.2.3. Performance Scalability by Screen Resolution
 
 * Deferred Rendering
   * Lighting cost is independent of scene complexity.<sup>[Koonce07](#Koonce07)</sup>
@@ -432,7 +456,7 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
 
 ![ThinGBufferT‎iled2_5dAabbLightingPhaseDurationsByResolution](https://user-images.githubusercontent.com/27753696/184331078-10ca13eb-776e-4301-94b8-3c31ab2dd9e3.png)
 
-#### 3.2.4. Bandwidth Analysis
+#### 4.2.4. Bandwidth Analysis
 
 * Deferred Rendering
   * Large frame-buffer size<sup>[Calver03](#Calver03)</sup>
@@ -611,7 +635,7 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
     </tbody>
 </table>
 
-### 3.2.5. Frustum-primitive light culling
+### 4.2.5. Frustum-primitive light culling
 
 * Tiled Shading
   * Frustum-primitive tests are either too coarse or too slow<sup>[Zhdan16](#Zhdan16)</sup>
@@ -637,11 +661,11 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
 
 ![ThinGBufferClusteredFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184522373-d44c6523-3034-4715-8904-bd1d31b24a45.png)
 
-### 3.2.6. UAV writing might be slower than standard PS<sup>[Andersson09](#Andersson09)</sup>
+### 4.2.6. UAV writing might be slower than standard PS<sup>[Andersson09](#Andersson09)</sup>
 
 ![ThinGBufferCSvsPSOpaqueRenderDuration](https://user-images.githubusercontent.com/27753696/184520092-6c1c7dbe-7184-4048-8c37-b6c6321f450e.png)
 
-### 3.2.7. Culling overhead for small light sources<sup>[Andersson09](#Andersson09)</sup>
+### 4.2.7. Culling overhead for small light sources<sup>[Andersson09](#Andersson09)</sup>
 
 ![ThinGBufferTiledLightAssignmentCullingDurationByLightSize](https://user-images.githubusercontent.com/27753696/184585461-1c5791d7-7cd8-4a83-a2c0-97186efc2280.png)
 
@@ -649,13 +673,13 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
 
 ![ClusteredLightAssignmentCullingDurationByLightSize](https://user-images.githubusercontent.com/27753696/184585445-7a71af92-c40e-40d5-afe2-01589469c923.png)
 
-### 3.2.8. Performance<sup>[Persson15](#Persson15)</sup>
+### 4.2.8. Performance<sup>[Persson15](#Persson15)</sup>
 
 ![ThinGBufferClusteredVsTiledOpaqueRenderDuration](https://user-images.githubusercontent.com/27753696/184522227-a0f51085-721e-41d7-af3b-881b104eec2e.png)
 
-# 4. Optimizations
+# 5. Optimizations
 
-## 4.1. Analysis
+## 5.1. Analysis
 
 ![LightAssignmentCullingDuration](https://user-images.githubusercontent.com/27753696/184626204-6e61d420-668d-4ba6-b26f-dc5b75a66f63.png)
 
@@ -683,9 +707,9 @@ Clustered False Positive Rate
 
 **Problem 4: Light Assignment is the bottleneck**
 
-## 4.2. Solutions
+## 5.2. Solutions
 
-### 4.2.1. Heuristic Light Cluster Size
+### 5.2.1. Heuristic Light Cluster Size
 
 * Light Assignment / Culling Comparison
 
@@ -709,15 +733,15 @@ Clustered False Positive Rate
 
 Conclusion: **Improves performance by a small amount**. However, this isn't the main bottleneck of the pipeline.
 
-### 4.2.2. Try Different Cluster Sizes
+### 5.2.2. Try Different Cluster Sizes
 
-#### 4.2.2.1. 64 x 64 x 16
+#### 5.2.2.1. 64 x 64 x 16
 
 ![Clustered64x64x16LightAssignmentCullingDuration](https://user-images.githubusercontent.com/27753696/184631422-d2bc23e7-3632-449a-8efd-aa218637465c.png)
 
 ![Clustered64x64x16OpaqueDuration](https://user-images.githubusercontent.com/27753696/184631428-63140f25-00f2-4880-9aea-b992f2c098af.png)
 
-#### 4.2.2.2. 64 x 64 x 32
+#### 5.2.2.2. 64 x 64 x 32
 
 ![Clustered64x64x32LightAssignmentCullingDuration](https://user-images.githubusercontent.com/27753696/184631763-74441dcb-90e2-4b0d-9038-aa8232e11cb2.png)
 
@@ -735,21 +759,19 @@ Conclusion: **Improves performance by a small amount**. However, this isn't the 
 
 ![Cluster64x64x32FalsePositiveRate](https://user-images.githubusercontent.com/27753696/184632631-7fe8f373-74ec-45b2-8bb7-edb6f70b97ea.gif)
 
-# 5. Conclusions
+# 6. Conclusions
 
-## 5.1. Performance
+## 6.1. Performance
 
-Based on my implementations, the Tiled shading with 2.5D culling and AABB-based light culling optimization demonstrated the best performance. The pipeline is as follows:
-
-![Tiled2_5dAabbPipeline](https://user-images.githubusercontent.com/27753696/184786416-2dfe5dd4-bfaa-473d-847a-c22aa1314c24.png)
+Based on my implementations, the Tiled shading with 2.5D culling and AABB-based light culling optimization demonstrated the best performance.
 
 However, based on other people's research, clustered shading normally performs better than tiled shading. The reason my implementation of clustered shading performs poorly than the optimized tiled shading is due to the false positive rate. The AABB culling of the clustered shading fails to cull out certain lights giving zero contribution to the final pixel.
 
-## 5.2. Implementation
+## 6.2. Implementation
 
 Personally, implementing tiled shading was easier than implementing clustered shading. This is due to the space transformation issues, and floating point precision issues the clustered shading has. The easiest pipeline to implement was the compute-based tiled rendering from DICE and INTEL due to the fact that it directly uses the thread local light list for shading. However, because the shading is performed in CS, not PS, the performance is slightly slower than the PS-based version.
 
-## 5.3. Further Optimizations
+## 6.3. Further Optimizations
 
 We have concluded that the reason clustered shading failed to outperform tiled shading is due to the light assignment bottleneck. In order to cull out unnecessary light sources, a few other optimization techniques have been introduced. One of the most famous ones is the "Conservative Rasterization of Lights" for near-perfect light culling. By amortizing the power of the graphics pipeline, we can conservatively rasterize the simple light meshes into a low-res frame buffer which acts as the tiled / clustered light list.
 
