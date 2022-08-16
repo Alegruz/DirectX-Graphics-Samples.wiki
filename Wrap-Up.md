@@ -263,13 +263,114 @@ Lighting Pass
 
 ### 3.1.3. Geometry Pass
 
+GBuffer Layout:
+
+* Killzone-based GBuffer:
+
+<table>
+<thead>
+<tr>
+<td>MRTs</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">R</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">G</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">B</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:black">A</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT 0</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">Light Accumulation.R R11F</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">Light Accumulation.G G11F</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">Light Accumulation.B B10F</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white"></td>
+</tr>
+<tr>
+<td>RT 1</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">Normal.X R16F</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">Normal.Y G16F</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">Normal.Z B16F</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white">A16F</td>
+</tr>
+<tr>
+<td>RT 2</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">World Pos.X or Specular Albedo.R R8U</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">World Pos.Y or Specular Albedo.G G8U</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">World Pos.Z or Specular Albedo.B B8U</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white">Specular Mask A8U</td>
+</tr>
+<tr>
+<td>RT 3</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">Diffuse Albedo.R R8U</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">Diffuse Albedo.G G8U</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">Diffuse Albedo.B B8U</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white">Glossiness A8U</td>
+</tr>
+</tbody>
+</table>
+
+Total **160 bits**, 20 bytes. 41,472,000 bytes(41.472 MB) needed per back buffer in swap chain for a single FHD resolution(1920 &times; 1080) buffer.
+
+* Thin GBuffer:
+
+<table>
+<thead>
+<tr>
+<td>MRTs</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">R</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">G</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">B</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:black">A</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT 0</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">Light Accumulation.R R11F</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">Light Accumulation.G G11F</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">Light Accumulation.B B10F</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white"></td>
+</tr>
+<tr>
+<td>RT 1</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">Octahedral Encoded Normal.X R8U</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">Octahedral Encoded Normal.Y G8U</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">Octahedral Encoded Normal.Z B8U</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white">Glossiness A8U</td>
+</tr>
+<tr>
+<td>RT 2</td>
+<td style="background-color:rgba(255, 0, 0, 0.5); color:white">Diffuse Albedo.R R8U</td>
+<td style="background-color:rgba(0, 255, 0, 0.5); color:white">Diffuse Albedo.G G8U</td>
+<td style="background-color:rgba(0, 0, 255, 0.5); color:white">Diffuse Albedo.B B8U</td>
+<td style="background-color:rgba(255, 255, 255, 0.5); color:white">Specular Mask A8U</td>
+</tr>
+</tbody>
+</table>
+
+Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer in swap chain for a single FHD resolution(1920 &times; 1080) buffer.
+
+![GeometryPhaseThinVsFatDurations](https://user-images.githubusercontent.com/27753696/184783847-a4daa358-9768-4775-aed7-2e6c89cad964.png)
+
+|Pipeline                         |Average Duration (ms)|
+|---------------------------------|---------------------|
+|Killzone G-Buffer Tiled 2.5D AABB|0.148213             |
+|Thin G-Buffer Tiled 2.5D AABB    |0.135288             |
+
 ### 3.1.4. Lighting Pass
 
-## 3.2. Forward Rendering
+![LightingPhaseOptimizedDurations](https://user-images.githubusercontent.com/27753696/184784373-86eb3e98-0960-4080-a2f5-7944bd1000b4.png)
 
-### 3.2.1. Advantages
+|Pipeline                          |Average Duration (ms)|
+|----------------------------------|---------------------|
+|Killzone G-Buffer Tiled 2.5D AABB |0.821894             |
+|Thin G-Buffer Tiled 2.5D AABB     |0.802206             |
+|Thin G-Buffer Tiled DICE 2.5D AABB|1.084885             |
+|Thin G-Buffer Clustered           |1.135321             |
 
-#### 3.2.1.1. Fastest in its baseline case (single light per pixel, "simple" shaders, or even baked lighting)<sup>[Pesce14](#Pesce14)</sup>
+## 3.2. Comparisons
+
+### 3.2.1. Fastest in its baseline case (single light per pixel, "simple" shaders, or even baked lighting)<sup>[Pesce14](#Pesce14)</sup>
 
 ![DefaultDurations](https://user-images.githubusercontent.com/27753696/184052344-b49eb532-4224-422c-9cc3-dcb927828809.png)
 
@@ -279,17 +380,15 @@ Lighting Pass
 |Deferred            |8.546436             |
 |Thin G-Buffer       |8.467719             |
 
-The result from my test:
-
 **Thin G-Buffer Deferred Rendering's baseline case is the fastest**
 
-### 3.2.2. Disadvantages
 
-#### 3.2.2.1. Memory footprint of all inputs because everything must be resident at the same time<sup>[Lauritzen10](#Lauritzen10)</sup>
+#### 3.2.2. Memory footprint of all inputs
 
-* Least memory necessary (least bandwidth, at least in theory). <sup>[Pesce14](#Pesce14)</sup>
-* Low storage overhead<sup>[Olsson15](#Olsson15)</sup>
-* Everything must be resident at the same time!<sup>[Lauritzen10](#Lauritzen10)</sup>
+* Forward Rendering
+  * Least memory necessary (least bandwidth, at least in theory).<sup>[Pesce14](#Pesce14)</sup>
+  * Low storage overhead<sup>[Olsson15](#Olsson15)</sup>
+  * Everything must be resident at the same time!<sup>[Lauritzen10](#Lauritzen10)</sup>
 
 |Pipelines             |Additional Memory|
 |----------------------|-----------------|
@@ -300,6 +399,8 @@ The result from my test:
 |Thin GBuffer Tiled    |69,568 (depth bounds) + 22,272 (light buffer) + 100,051,200 (light grid) + 24,883,200 (G-Buffers) = 125,026,240|
 |Thin GBuffer Clustered|4,177,920 (light cluster AABB) + 22,272 (light buffer) + 3,201,638,400 (light cluster) + 24,883,200 (G-Buffers) = 3,230,721,792|
 
+**Forward rendering indeed requires the least memory, while thin G-buffer requires the most memory.**
+
 |Pipelines             |Additional Memory|Total Memory Footprint (excluding textures, SSAO, shadow map)|
 |----------------------|-----------------|-------------------------------------------------------------|
 |Forward               |2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) + 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) = 113,400,984 (x29)|3,288,628,536|
@@ -307,19 +408,18 @@ The result from my test:
 |Forward Clustered     |2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) + 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 3,201,638,400 (Light Cluster) = 3,315,039,384 (x29)|96,136,142,136|
 |Thin GBuffer          |2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 136,074,880 (Lighting x1)|136,074,880|
 |Thin GBuffer Tiled    |2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 100,051,200 (Light Grid) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 236,126,535 (Lighting x1)|236,126,080|
-|Thin GBuffer Clustered|2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 
 |Thin GBuffer Tiled DICE|2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 136,074,880 (Lighting x1)|136,074,880|
+|Thin GBuffer Clustered|2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 
 100,663,296 (Light Shadow Array) + 3,201,638,400 (Light Cluster) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 3,337,713,280 (Lighting x1)|3,337,713,280|
 
-## 3.3. Deferred Rendering
+**Thin G-Buffer Tiled DICE compute-based rendering requires the least memory footprint whereas Forward clustered rendering requires the most memory footprint.**
 
-### 3.3.1. Advantages
+### 3.2.3. Performance Scalability by Screen Resolution
 
-#### 3.3.1.1. Predictable performance proportional to the lights' screen-space areas<sup>[Shishkovtsov05](#Shishkovtsov05)</sup>
-
-* Lighting cost is independent of scene complexity.<sup>[Koonce07](#Koonce07)</sup>
-* When using deferred buffers, adding more layers of effects generally results in a linear, fixed cost per frame for additional full-screen post-processing passes regardless of the number of models on screen, whereas the same effect with forward rendering exhibits an exponential cost behavior.<sup>[FilionMcNaughton08](#FilionMcNaughton08)</sup>
-* Less draw calls, fewer shader permutations, one or few lighting shaders that can be hand-optimized well.<sup>[Pesce14](#Pesce14)</sup>
+* Deferred Rendering
+  * Lighting cost is independent of scene complexity.<sup>[Koonce07](#Koonce07)</sup>
+  * When using deferred buffers, adding more layers of effects generally results in a linear, fixed cost per frame for additional full-screen post-processing passes regardless of the number of models on screen, whereas the same effect with forward rendering exhibits an exponential cost behavior.<sup>[FilionMcNaughton08](#FilionMcNaughton08)</sup>
+  * Less draw calls, fewer shader permutations, one or few lighting shaders that can be hand-optimized well.<sup>[Pesce14](#Pesce14)</sup>
 
 ![Forward+2_5dAabbLightAssignmentDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330973-b18dac8a-7438-4768-b80f-d2e7641b33a2.png)
 
@@ -347,32 +447,24 @@ The result from my test:
 
 ![ThinGBufferT‎iled2_5dAabbLightingPhaseDurationsByResolution](https://user-images.githubusercontent.com/27753696/184331078-10ca13eb-776e-4301-94b8-3c31ab2dd9e3.png)
 
-#### 3.3.1.2. Render each triangle exactly once<sup>[Hargreaves04](#Hargreaves04)</sup>
-#### 3.3.1.3. Shade each visible pixel exactly once<sup>[Hargreaves04](#Hargreaves04)</sup>
-#### 3.3.1.4. Lighting costs are independent of scene complexity<sup>[Koonce07](#Koonce07)</sup>
-#### 3.3.1.5. Faster lighting<sup>[KnightRitchieParrish11](#KnightRitchieParrish11)</sup>
+#### 3.2.4. Bandwidth Analysis
 
-### 3.3.2. Disadvantages:
-
-#### 3.3.2.1. Large frame-buffer size<sup>[Calver03](#Calver03)</sup>
-
-#### 3.3.2.2. Potentially high fill-rate<sup>[Calver03](#Calver03)</sup>
-
-* Large frame-buffer size<sup>[Calver03](#Calver03)</sup>
-* Potentially high fill-rate<sup>[Calver03](#Calver03)</sup>
-* Framebuffer bandwidth can easily get out of hand<sup>[Hargreaves04](#Hargreaves04)</sup>
-* It still needs a lot of memory to store the geometric buffer, it produces a noticeable impact on fill rate<sup>[Placeres06](#Placeres06)</sup>
-* Memory bandwidth (reading four render targets for each light)<sup>[EngelSiggraph09](#EngelSiggraph09)</sup>
-* Higher memory and bandwidth requirements<sup>[Kaplanyan10](#Kaplanyan10)</sup>
-* Reading lighting inputs from G-buffer &larr; overhead<sup>[Lauritzen10](#Lauritzen10)</sup>
-* Requires more memory<sup>[Thibieroz11](#Thibieroz11)</sup>
-* The cost of increased memory requirements (the Gbuffer is much larger than a color buffer) and much higher memory bandwidth usage.<sup>[OlssonBilleterAssarsson13](#OlssonBilleterAssarsson13)</sup>
-* G-Buffer bandwidth consumption<sup>[StewartThomas13](#StewartThomas13)</sup>
-* Uses more memory and bandwidth. Might be slower due to more memory communication needed, especially in areas with simple lighting.<sup>[Pesce14](#Pesce14)</sup>
-* Large frame buffer<sup>[Olsson15](#Olsson15)</sup>
-* High memory bandwidth usage<sup>[Olsson15](#Olsson15)</sup>
-* Lighting is likely to become bandwidth limited<sup>[Zhdan16](#Zhdan16)</sup>
-* Very high bandwidth on desktop due to fill-rate/bandwidth<sup>[Arntzen20](#Arntzen20)</sup>
+* Deferred Rendering
+  * Large frame-buffer size<sup>[Calver03](#Calver03)</sup>
+  * Potentially high fill-rate<sup>[Calver03](#Calver03)</sup>
+  * Framebuffer bandwidth can easily get out of hand<sup>[Hargreaves04](#Hargreaves04)</sup>
+  * It still needs a lot of memory to store the geometric buffer, it produces a noticeable impact on fill rate<sup>[Placeres06](#Placeres06)</sup>
+  * Memory bandwidth (reading four render targets for each light)<sup>[EngelSiggraph09](#EngelSiggraph09)</sup>
+  * Higher memory and bandwidth requirements<sup>[Kaplanyan10](#Kaplanyan10)</sup>
+  * Reading lighting inputs from G-buffer &larr; overhead<sup>[Lauritzen10](#Lauritzen10)</sup>
+  * Requires more memory<sup>[Thibieroz11](#Thibieroz11)</sup>
+  * The cost of increased memory requirements (the Gbuffer is much larger than a color buffer) and much higher memory bandwidth usage.<sup>[OlssonBilleterAssarsson13](#OlssonBilleterAssarsson13)</sup>
+  * G-Buffer bandwidth consumption<sup>[StewartThomas13](#StewartThomas13)</sup>
+  * Uses more memory and bandwidth. Might be slower due to more memory communication needed, especially in areas with simple lighting.<sup>[Pesce14](#Pesce14)</sup>
+  * Large frame buffer<sup>[Olsson15](#Olsson15)</sup>
+  * High memory bandwidth usage<sup>[Olsson15](#Olsson15)</sup>
+  * Lighting is likely to become bandwidth limited<sup>[Zhdan16](#Zhdan16)</sup>
+  * Very high bandwidth on desktop due to fill-rate/bandwidth<sup>[Arntzen20](#Arntzen20)</sup>
 
 <table>
     <thead>
@@ -534,26 +626,15 @@ The result from my test:
     </tbody>
 </table>
 
-## 3.4. Tiled Shading
+### 3.2.5. Frustum-primitive light culling
 
-### 3.4.1. Advantages
-
-#### 3.4.1.1. Compared to forward rendering, it handles dynamic lights will good culling<sup>[Pesce14](#Pesce14)</sup>
-
-#### 3.4.1.2. Fastest and most flexible<sup>[Lauritzen10](#Lauritzen10)</sup>
-
-#### 3.4.1.3. Low bandwidth<sup>[Olsson15](#Olsson15)</sup>
-
-### 3.4.2. Disadvantages:
-
-#### 3.4.2.1. Frustum-primitive tests are either too coarse or too slow<sup>[Zhdan16](#Zhdan16)</sup>
-
-* Frustum primitive culling not accurate, creates false positives<sup>[Schulz14](#Schulz14)</sup>
-* Frustum-primitive tests are either too coarse or too slow<sup>[Zhdan16](#Zhdan16)</sup>
+* Tiled Shading
+  * Frustum-primitive tests are either too coarse or too slow<sup>[Zhdan16](#Zhdan16)</sup>
 
 ![ThinGBufferFrustumVsAABBOpaqueRenderDuration](https://user-images.githubusercontent.com/27753696/184520126-5fcb56af-584b-4465-8fd3-ac19d4f44259.png)
 
-#### 3.4.2.2. Frustum primitive culling is not accurate and creates false positives<sup>[Schulz14](#Schulz14)</sup>
+* Tiled Shading
+  * Frustum primitive culling is not accurate and creates false positives<sup>[Schulz14](#Schulz14)</sup>
 
 * Density Tiled vs Tiled 2.5D AABB vs Clustered
 
@@ -571,11 +652,11 @@ The result from my test:
 
 ![ThinGBufferClusteredFalsePositiveRate](https://user-images.githubusercontent.com/27753696/184522373-d44c6523-3034-4715-8904-bd1d31b24a45.png)
 
-#### 3.4.2.3. UAV writing might be slower than standard PS<sup>[Andersson09](#Andersson09)</sup>
+### 3.2.6. UAV writing might be slower than standard PS<sup>[Andersson09](#Andersson09)</sup>
 
 ![ThinGBufferCSvsPSOpaqueRenderDuration](https://user-images.githubusercontent.com/27753696/184520092-6c1c7dbe-7184-4048-8c37-b6c6321f450e.png)
 
-#### 3.4.2.4. Culling overhead for small light sources<sup>[Andersson09](#Andersson09)</sup>
+### 3.2.7. Culling overhead for small light sources<sup>[Andersson09](#Andersson09)</sup>
 
 ![ThinGBufferTiledLightAssignmentCullingDurationByLightSize](https://user-images.githubusercontent.com/27753696/184585461-1c5791d7-7cd8-4a83-a2c0-97186efc2280.png)
 
@@ -583,19 +664,9 @@ The result from my test:
 
 ![ClusteredLightAssignmentCullingDurationByLightSize](https://user-images.githubusercontent.com/27753696/184585445-7a71af92-c40e-40d5-afe2-01589469c923.png)
 
-## 3.5. Clustered Shading
-
-### 3.5.1. Advantages
-
-#### 3.5.1.1. Performance<sup>[Persson15](#Persson15)</sup>
+### 3.2.8. Performance<sup>[Persson15](#Persson15)</sup>
 
 ![ThinGBufferClusteredVsTiledOpaqueRenderDuration](https://user-images.githubusercontent.com/27753696/184522227-a0f51085-721e-41d7-af3b-881b104eec2e.png)
-
-## 3.6. Thin G-Buffer
-
-### 3.6.1. Advantages
-
-#### 3.6.1.1. Less bandwidth/memory<sup>[SousaWenzelRaine13](#SousaWenzelRaine13)</sup>
 
 # 4. Optimizations
 
