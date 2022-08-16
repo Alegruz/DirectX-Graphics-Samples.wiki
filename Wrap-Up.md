@@ -793,7 +793,11 @@ However, based on other people's research, clustered shading normally performs b
 
 Personally, implementing tiled shading was easier than implementing clustered shading. This is due to the space transformation issues, and floating point precision issues the clustered shading has. The easiest pipeline to implement was the compute-based tiled rendering from DICE and INTEL due to the fact that it directly uses the thread local light list for shading. However, because the shading is performed in CS, not PS, the performance is slightly slower than the PS-based version.
 
-## 6.3. Further Optimizations
+## 6.3. Limitations
+
+The current test scene is a Sponza scene with a few (196) shadowed cone lights. In order to better test and optimize the pipeline, larger scenes with sparser, more, various light sources are needed. However, in order to focus on the rendering pipeline, I haven't spent additional time budget on implementing 3D scene import system.
+
+## 6.4. Further Optimizations
 
 We have concluded that the reason clustered shading failed to outperform tiled shading is due to the light assignment bottleneck. In order to cull out unnecessary light sources, a few other optimization techniques have been introduced. One of the most famous ones is the "Conservative Rasterization of Lights" for near-perfect light culling. By amortizing the power of the graphics pipeline, we can conservatively rasterize the simple light meshes into a low-res frame buffer which acts as the tiled / clustered light list.
 
