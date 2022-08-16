@@ -135,6 +135,8 @@ Algorithm<sup>[Thomas15](#Thomas15)</sup>:
 3.   Take the min value of them
 ```
 
+![ParallelZReduction](https://user-images.githubusercontent.com/27753696/184798225-4bd8d363-b0de-4934-85fa-df55f25563dc.png)
+
 ### 2.2.3. AABB Intersection Test
 
 Rather than frustum culling, AABB intersection test improves false positive rate issues<sup>[Thomas15](#Thomas15)</sup>.
