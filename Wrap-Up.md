@@ -240,23 +240,37 @@ Lighting Pass
 
 ### 3.1.1. Baseline
 
+![ForwardPipeline](https://user-images.githubusercontent.com/27753696/184789128-5f88f7b9-53f8-4c02-85ea-49a528b5b953.png)
+
 ### 3.1.2. Forward+
+
+![Forward+Pipeline](https://user-images.githubusercontent.com/27753696/184789043-61433429-09a9-417d-9ade-21e8660fa014.png)
 
 ### 3.1.3. Forward+ 2.5D Culling, AABB-based Culling
 
+![Forward+2_5dAabbPipeline](https://user-images.githubusercontent.com/27753696/184789097-b952ecc3-2ecb-4a51-a8bd-90964f86d2e9.png)
+
 ### 3.1.4. Forward Clustered
+
+![ForwardClusteredPipeline](https://user-images.githubusercontent.com/27753696/184788929-e1a9b804-cc81-4d6f-814c-e4b60f9ba349.png)
 
 ## 3.2. Deferred Pipelines
 
 ### 3.2.1. Baseline
 
+![DeferredPipeline](https://user-images.githubusercontent.com/27753696/184788715-425bdb3c-1e0f-429a-b3f8-c7ffd8e089c1.png)
+
 ### 3.2.2. Deferred Tiled 
+
+![DeferredTiledPipeline](https://user-images.githubusercontent.com/27753696/184788615-91f2f954-df83-4557-9339-4f9637c231a6.png)
 
 ### 3.2.3. Deferred Tiled 2.5D Culling, AABB-based Culling
 
-![Tiled2_5dAabbPipeline](https://user-images.githubusercontent.com/27753696/184786416-2dfe5dd4-bfaa-473d-847a-c22aa1314c24.png)
+![DeferredTiled2_5dAabbPipeline](https://user-images.githubusercontent.com/27753696/184788659-fbd73488-3140-4b56-931d-32dc2b0a1727.png)
 
 ### 3.2.4. Deferred Clustered
+
+![DeferredClusteredPipeline](https://user-images.githubusercontent.com/27753696/184788886-58238fd2-b4e4-4396-846c-4c8bd10961cd.png)
 
 # 4. Analysis
 
