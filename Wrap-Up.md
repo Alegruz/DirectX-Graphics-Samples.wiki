@@ -409,8 +409,7 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
 |Thin GBuffer          |2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 136,074,880 (Lighting x1)|136,074,880|
 |Thin GBuffer Tiled    |2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 100,051,200 (Light Grid) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 236,126,535 (Lighting x1)|236,126,080|
 |Thin GBuffer Tiled DICE|2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 136,074,880 (Lighting x1)|136,074,880|
-|Thin GBuffer Clustered|2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 
-100,663,296 (Light Shadow Array) + 3,201,638,400 (Light Cluster) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 3,337,713,280 (Lighting x1)|3,337,713,280|
+|Thin GBuffer Clustered|2,115,096 (3 Textures) + 2,211,712 (SSAO) + 8,388,608 (Shadow Map) = 12,715,416 (Geometry x29) / 22,272 (Light Buffer) + 100,663,296 (Light Shadow Array) + 3,201,638,400 (Light Cluster) + 10,506,112 (Depth) + 24,883,200 (G-Buffers) = 3,337,713,280 (Lighting x1)|3,337,713,280|
 
 **Thin G-Buffer Tiled DICE compute-based rendering requires the least memory footprint whereas Forward clustered rendering requires the most memory footprint.**
 
@@ -428,18 +427,6 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
 ![Forward+2_5dAabbDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330977-ad9cd3a8-9420-4f2d-aeef-45bf9c3558ef.png)
 
 ![ForwardClusteredLightAssignmentDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330993-59ed0d18-ff0b-4b01-b990-1eca9f763d57.png)
-
-![DeferredT‎iled2_5dAabbOpaqueDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330896-485e5331-2a7a-45f0-8780-06a01de7f83f.png)
-
-![DeferredT‎iled2_5dAabbGeometryPhaseDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330870-758098c7-40ac-4af1-b2aa-c2c80c12c951.png)
-
-![DeferredT‎iled2_5dAabbLightingPhaseDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330875-7487e7ce-dc02-4b8d-9cfc-aaa7e84a6824.png)
-
-![DeferredClusteredOpaqueDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330925-eac4222e-3928-4b1e-9d8a-1e360a10312e.png)
-
-![DeferredClusteredGeometryPhaseDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330921-61609514-be33-40a6-9fec-84576bb95dc7.png)
-
-![DeferredClusteredLightingPhaseDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330922-6a0e1530-40d1-40c5-9e4f-43ed89e1419c.png)
 
 ![ThinGBufferT‎iled2_5dAabbOpaqueDurationsByResolution](https://user-images.githubusercontent.com/27753696/184331069-2b4a8902-3379-45e1-84aa-e15dbf758046.png)
 
@@ -674,7 +661,7 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
 
 ![LightAssignmentCullingDuration](https://user-images.githubusercontent.com/27753696/184626204-6e61d420-668d-4ba6-b26f-dc5b75a66f63.png)
 
-**Problem 1: Clustered light assignment / culling takes too much time**
+**Problem 1: Clustered light assignment takes too much time**
 
 ![ThinGBufferOpaqueOptimizedDurations](https://user-images.githubusercontent.com/27753696/184626314-0aced44f-043a-48a3-836f-7c29646fb11b.png)
 
@@ -696,7 +683,7 @@ Clustered False Positive Rate
 
 ![ClusteredLightAssignmentCullingDurationAnalysispng](https://user-images.githubusercontent.com/27753696/184630347-94f8e8b8-c2ef-4f10-b2d3-4fdbc0646764.png)
 
-**Problem 4: Light Assignment / Culling is the bottleneck**
+**Problem 4: Light Assignment is the bottleneck**
 
 ## 4.2. Solutions
 
@@ -751,6 +738,8 @@ Conclusion: **Improves performance by a small amount**. However, this isn't the 
 ![Cluster64x64x32FalsePositiveRate](https://user-images.githubusercontent.com/27753696/184632631-7fe8f373-74ec-45b2-8bb7-edb6f70b97ea.gif)
 
 # 5. Conclusions
+
+
 
 # References
 
