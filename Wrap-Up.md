@@ -775,6 +775,12 @@ Conclusion: **Improves performance by a small amount**. However, this isn't the 
 
 ![Cluster64x64x32FalsePositiveRate](https://user-images.githubusercontent.com/27753696/184632631-7fe8f373-74ec-45b2-8bb7-edb6f70b97ea.gif)
 
+### 5.2.3. Different AABB Assignment
+
+The previous method transforms clip space min/max points into view space points, then draw a line to the near/far plane of the view frustum to compute the view space min/max points. These points are used to create the view space AABBs, then transformed into world space AABBs. This method however resulted in poor light culling, resulting in larger false positive rates.
+
+The new method I used was to instead transform the near/far plane z values into screen space to create the screen space min/max points, then transform the points into world space coordinate to create the world space AABB. This resulted in tighter light culling.
+
 # 6. Conclusions
 
 ## 6.1. Performance
