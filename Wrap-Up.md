@@ -424,8 +424,6 @@ Total **96 bits**, 12 bytes. 24,883,200 bytes(24.8832 MB) needed per back buffer
 
 ![ForwardClusteredOpaqueDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330995-ba4bed1f-9c11-46e7-92be-e3f80ecfaf41.png)
 
-![Forward+2_5dAabbDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330977-ad9cd3a8-9420-4f2d-aeef-45bf9c3558ef.png)
-
 ![ForwardClusteredLightAssignmentDurationsByResolution](https://user-images.githubusercontent.com/27753696/184330993-59ed0d18-ff0b-4b01-b990-1eca9f763d57.png)
 
 ![ThinGBufferT‎iled2_5dAabbOpaqueDurationsByResolution](https://user-images.githubusercontent.com/27753696/184331069-2b4a8902-3379-45e1-84aa-e15dbf758046.png)
@@ -739,7 +737,23 @@ Conclusion: **Improves performance by a small amount**. However, this isn't the 
 
 # 5. Conclusions
 
+## 5.1. Performance
 
+Based on my implementations, the Tiled shading with 2.5D culling and AABB-based light culling optimization demonstrated the best performance. The pipeline is as follows:
+
+![Tiled2_5dAabbPipeline](https://user-images.githubusercontent.com/27753696/184786416-2dfe5dd4-bfaa-473d-847a-c22aa1314c24.png)
+
+However, based on other people's research, clustered shading normally performs better than tiled shading. The reason my implementation of clustered shading performs poorly than the optimized tiled shading is due to the false positive rate. The AABB culling of the clustered shading fails to cull out certain lights giving zero contribution to the final pixel.
+
+## 5.2. Implementation
+
+Personally, implementing tiled shading was easier than implementing clustered shading. This is due to the space transformation issues, and floating point precision issues the clustered shading has. The easiest pipeline to implement was the compute-based tiled rendering from DICE and INTEL due to the fact that it directly uses the thread local light list for shading. However, because the shading is performed in CS, not PS, the performance is slightly slower than the PS-based version.
+
+## 5.3. Further Optimizations
+
+We have concluded that the reason clustered shading failed to outperform tiled shading is due to the light assignment bottleneck. In order to cull out unnecessary light sources, a few other optimization techniques have been introduced. One of the most famous ones is the "Conservative Rasterization of Lights" for near-perfect light culling. By amortizing the power of the graphics pipeline, we can conservatively rasterize the simple light meshes into a low-res frame buffer which acts as the tiled / clustered light list.
+
+Another optimization would be minimizing the memory burden clustered shading implies by using z-binning. Basically, sort the lights in the view frustum by depth, and store the min/max index of the lights per predefined depth slice indices.
 
 # References
 
